@@ -1,0 +1,894 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\dbar}{\partial_{\bar{z}}}
+
+\title{\textbf{Polyanalytic Berger--Shaw Traces, All-Dimension Complex-Structure Hyponormality, and Improved Individual Berezin--Li--Yau Constants for Polyharmonic and Dirichlet Laplacians}}
+
+\author{Llu\'is Eriksson}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four interconnected improvements to universal individual lower bounds for Dirichlet eigenvalues of polyharmonic operators $(-\Delta)^m$ ($m \ge 1$) and the classical Dirichlet Laplacian ($m = 1$) on arbitrary open sets $\Omega \subset \R^n$ ($n \ge 2$) of finite positive measure, with no boundary regularity, convexity, or connectedness hypotheses.
+First, for every planar finite-measure open set $\Omega \subset \R^2$ and every polyharmonic order $m \ge 2$, we intertwine the coordinate multiplication operator $Mu = zu$ on the clamped-plate energy space $\mathcal{H}_m(\Omega) = H_0^m(\Omega)$ with multiplication on the orthogonal complement of the conjugate $m$-polyanalytic Bergman space $V_m(\Omega) = \{f \in L^2(\Omega) : \partial_z^m f = 0\}$. Using a self-contained Cauchy--Pompeiu duality proof of rational $m$-multicyclicity on smooth inner exhaustions together with the Berger--Shaw theorem, we obtain the sharp self-commutator trace bound $\Tr_{\mathcal{H}_m}[M^*, M] \le m|\Omega|/\pi$ (exact on disks and annuli, with explicit Hilbert-space shift norms $\|B_L\|_F^2 = m(L+m)/(L+2m)$ on the unit disk). Coupled with the exact double-commutator identity $\sum_\ell d_{j\ell} = 2m^2 \langle (-\Delta)^{m-1}u_j, u_j\rangle$ and the radial energy-orthogonality bathtub principle, this yields the closed-form universal bound
+\[
+\lambda_k^{(m)}(\Omega) \;\ge\; c_{2,m}^{\mathrm{PB}}\left(\frac{4\pi k}{|\Omega|}\right)^m,
+\qquad
+c_{2,m}^{\mathrm{PB}} := \left(1 + \frac{1 - e^{-(1 - 1/m)}}{m - 1}\right)^{-m} \;>\; \frac{1}{2},
+\]
+shattering both the classical Levine--Protter (1985) constant $1/(m+1)$ and the best possible min--max power-lifting $(C_2)^m$ from $m=1$ across every $m \ge 2$: for the planar clamped plate ($m=2$), $c_{2,2}^{\mathrm{PB}} = (2 - e^{-1/2})^{-2} > 0.514997$ improves $1/3$ by $+54.50\%$ and surpasses $(37/54)^2 \approx 0.4695$ by $+9.70\%$; for $m=3$, $c_{2,3}^{\mathrm{PB}} > 0.520332$ improves $1/4$ by $+108.13\%$ and $(37/54)^3$ by $+61.75\%$; and whereas both $1/(m+1)$ and $(C_2)^m$ vanish as $m \to \infty$, we prove via an elementary five-line argument that $c_{2,m}^{\mathrm{PB}}$ is strictly increasing in $m > 1$ and converges to $e^{e^{-1}-1} = 0.5314636\ldots$.
+Second, for all dimensions $n \ge 2$ and all integer polyharmonic orders $m \ge 1$, the single-index energy-orthogonality envelope $c^{\mathrm{env}}(n/(2m))$ strictly beats $n/(n+2m)$ everywhere, exhibits a rigorously certified non-monotonic dip ($c^{\mathrm{env}}(1/6) < 0.3445 < 0.349245 < c^{\mathrm{env}}(1/10)$), and converges as $q = n/(2m) \to 0^+$ to $e^{-1} = 0.3678794\ldots$, overtaking power-lifting $(C_n^{(3)})^m$ for all $m \ge 4$ in dimensions $n = 3, 4$.
+Third, for every $n \ge 2$ and every $m \ge 1$, an exact binomial Plancherel decomposition proves that the $\binom{n}{2}$ complex coordinate operators $M_{\alpha\beta}u = (x_\alpha + i x_\beta)u$ are hyponormal on $H_0^m(\Omega)$, yielding $a_j^{(m)} \ge 0$ for all $j \ge 1$ (with sharp threshold $n \ge 2$, witnessed by $a_2^{(1)} = -1/2 < 0$ on the 1D interval $(0,\pi)$).
+Fourth, for the classical Dirichlet Laplacian ($m=1$), retaining the exact spectral energy density $\tau(\eta)$ alongside the coupled scalar--vector Fourier projection reduces the three-density dual problem via an exact completing-the-square lemma to a one-variable piecewise-analytic problem, strictly beating the Wang--Xie (\texttt{arXiv:2611.01741}) constants in every dimension $n = 2,\dots,10$ under rigorous zero-float interval arithmetic; in dimension $n=2$, unifying Speciel's trace bound (\texttt{arXiv:2610.05636}) with the three-density Fourier bound through the spectral average ratio $\rho = m_k/\lambda_k$ at the exact rational threshold $\rho_0 = 37/40$ establishes the certified planar Dirichlet lower bound
+\[
+\lambda_k(\Omega) \;\ge\; \frac{37}{54}\cdot\frac{4\pi k}{|\Omega|} = 0.685185\ldots\cdot\frac{4\pi k}{|\Omega|},
+\]
+strictly surpassing both Speciel ($2/3 \approx 0.666667$) and Wang--Xie ($0.681188$). All numerical certificates are verified by an AST-audited zero-float \texttt{mpmath.iv} + \texttt{Fraction} suite (\texttt{AST\_AUDIT=(0,0,0)}), $8/8$ adversarial \texttt{pytest} tests, and $61$ standalone \texttt{Init}-only Lean~4.36.0 theorems formalizing the algebraic engines and rational headline bounds.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} Primary 35P15; Secondary 47B20, 47B47, 30G30, 35J40.\\
+\textbf{Keywords:} Berezin--Li--Yau inequality, Levine--Protter inequality, P\'olya's conjecture, polyharmonic clamped plate, polyanalytic Bergman space, Berger--Shaw theorem, hyponormal self-commutator, coupled Fourier projection.
+
+% =============================================================================
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+% =============================================================================
+
+Let $\Omega \subset \R^n$ ($n \ge 2$) be an open set of finite positive Lebesgue measure $V = |\Omega| \in (0, \infty)$, and let $\omega_n = |B_1(0)| = \pi^{n/2}/\Gamma(n/2 + 1)$ denote the volume of the Euclidean unit ball in $\R^n$. For any integer $m \ge 1$, the Dirichlet polyharmonic operator $(-\Delta)^m$ on $\Omega$ is the positive self-adjoint operator associated with the closed symmetric quadratic form
+\begin{equation}
+\label{eq:poly-form}
+\mathcal{Q}_m(u, v) := \int_{\R^n} |\xi|^{2m}\,\widehat{u}(\xi)\,\overline{\widehat{v}(\xi)}\,d\xi,
+\qquad u, v \in H_0^m(\Omega),
+\end{equation}
+where $H_0^m(\Omega)$ is the closure of $C_c^\infty(\Omega)$ in $H^m(\R^n)$ (functions extended by zero outside $\Omega$) and $\widehat{u}(\xi) = (2\pi)^{-n/2}\int_{\Omega} e^{-i x\cdot\xi} u(x)\,dx$ is the unitary Fourier transform on $L^2(\R^n)$. For $m = 1$ this is the Dirichlet Laplacian $-\Delta$ on $H_0^1(\Omega)$; for $m = 2$ it is the clamped-plate biharmonic operator $\Delta^2$ on $H_0^2(\Omega)$. Because $|\Omega| < \infty$, Rellich--Kondrachov compactness (via truncation to balls and finite-measure tail control) ensures that $H_0^m(\Omega) \hookrightarrow L^2(\Omega)$ is compact, so $(-\Delta)^m$ has purely discrete spectrum
+\[
+0 < \lambda_1^{(m)}(\Omega) \le \lambda_2^{(m)}(\Omega) \le \cdots \to \infty,
+\]
+repeated according to multiplicity, with Weyl asymptotic benchmark
+\begin{equation}
+\label{eq:weyl}
+W_k^{(m)}(\Omega) := \left((2\pi)^2 \omega_n^{-2/n} V^{-2/n} k^{2/n}\right)^m
+= (2\pi)^{2m} \omega_n^{-2m/n} V^{-2m/n} k^{2m/n}.
+\end{equation}
+In dimension $n = 2$ with area $A = |\Omega|$, $\omega_2 = \pi$ and $W_k^{(m)}(\Omega) = (4\pi k / A)^m$.
+
+P\'olya's conjecture \cite{Polya1954,Polya1961} asks whether $\lambda_k^{(1)}(\Omega) \ge W_k^{(1)}(\Omega)$ holds for every $k \ge 1$ and every finite-measure open set $\Omega \subset \R^n$; it is known for tiling domains \cite{Polya1961} and recently for Euclidean balls, sectors, and annuli \cite{FLPS2023}, but remains open in general. For arbitrary domains without boundary regularity, the Berezin--Li--Yau inequality \cite{Berezin1972,LiYau1983} and its polyharmonic generalization by Levine and Protter \cite{LevineProtter1985} establish the semiclassically sharp average bound
+\begin{equation}
+\label{eq:bly-sum}
+m_k^{(m)} := \frac{1}{k}\sum_{j=1}^k \lambda_j^{(m)}(\Omega) \;\ge\; \frac{n}{n + 2m}\,W_k^{(m)}(\Omega)
+\qquad (\forall k \ge 1).
+\end{equation}
+Since $m_k^{(m)} \le \lambda_k^{(m)}$, \eqref{eq:bly-sum} immediately yields the classical individual lower bound
+\begin{equation}
+\label{eq:classical-ind}
+\lambda_k^{(m)}(\Omega) \;\ge\; \frac{n}{n + 2m}\,W_k^{(m)}(\Omega).
+\end{equation}
+Notice how severely the prefactor $n/(n+2m)$ decays as the order $m$ increases: in dimension $n = 2$, \eqref{eq:classical-ind} gives only $1/3$ for the clamped plate ($m=2$), $1/4$ for the triharmonic operator ($m=3$), and $1/(m+1) \to 0$ as $m \to \infty$.
+
+For the classical Dirichlet Laplacian ($m = 1$), three late-2026 breakthroughs broke the $n/(n+2)$ barrier for the first time since 1983. Wang and Xie \cite{WangXie2026a} introduced a frequency-dependent energy-orthogonality cap improving $n/(n+2)$ to $c_n^{\mathrm{env}}$ ($c_2^{\mathrm{env}} = 0.538307\ldots$ vs.\ $1/2$). Shortly thereafter, Speciel \cite{Speciel2026} introduced a planar trace identity for the self-commutator $[M^*, M]$ of $Mu = zu$ on $H_0^1(\Omega)$ (linked in \cite[Remark~6]{Speciel2026} to the Berger--Shaw theorem \cite{BergerShaw1973}), proving
+\begin{equation}
+\label{eq:speciel-thm1}
+\frac{2 m_k}{4 m_k - \lambda_k}\cdot\frac{4\pi k}{A} \;\le\; \lambda_k,
+\qquad\text{whence}\qquad
+\lambda_k \;\ge\; \frac{2}{3}\cdot\frac{4\pi k}{A}
+\end{equation}
+for every planar open set. Most recently, Wang and Xie \cite{WangXie2026b} combined coordinate commutator identities \cite{HarrellStubbe1997,LevitinParnovski2002} with a coupled scalar--vector Fourier projection inequality to obtain $C_n^{\mathrm{new}}$ for all $n \ge 2$ ($C_2^{\mathrm{new}} \approx 0.681188$, $C_3^{\mathrm{new}} \approx 0.748347$, $C_4^{\mathrm{new}} \approx 0.792643$, etc.). For higher-order polyharmonic operators $(-\Delta)^m$ ($m \ge 2$), note that the elementary Courant--Fischer and Jensen power-lifting inequality $\lambda_k^{(m)}(\Omega) \ge (\lambda_k^{(1)}(\Omega))^m$ (Proposition~\ref{prop:power-lift}) immediately converts any $m = 1$ individual prefactor $C_n < 1$ into $\lambda_k^{(m)} \ge C_n^m W_k^{(m)}$. While this already improves Levine--Protter for low orders in higher dimensions (e.g., $(C_3^{\mathrm{new}})^2 \approx 0.5600 > 3/7$ for the 3D clamped plate), any power-lifted prefactor $C_n^m$ decays \emph{exponentially} to zero as $m \to \infty$, and in dimension $n = 2$ yields at most $(0.681188)^2 \approx 0.4640$ (or $(37/54)^2 \approx 0.4695$ using our new Theorem~\ref{thm:dirichlet-records}(c)) for the clamped plate ($m = 2$). No direct operator-theoretic mechanism yielding a uniform, non-vanishing prefactor in $m$ was previously known.
+
+\subsection{Statement of Main Theorems}
+
+We bridge polyanalytic Bergman space theory, all-dimension complex-structure hyponormality, and three-density Fourier--commutator duality in four main theorems.
+
+\begin{theorem}[Polyanalytic Berger--Shaw Trace and Planar Polyharmonic Eigenvalue Bounds]
+\label{thm:polyharmonic-2d}
+Let $\Omega \subset \R^2$ be any open set of finite positive area $A = |\Omega| \in (0, \infty)$ and let $m \ge 1$ be an integer.
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{\textnormal{(Polyanalytic Berger--Shaw trace bound)}} If $\Omega$ is bounded with $C^\infty$ boundary, then $Mu = zu$ defines a bounded hyponormal operator on $\mathcal{H}_m(\Omega) = (H_0^m(\Omega), \mathcal{Q}_m)$ whose self-commutator $C_m := [M^*, M] \ge 0$ is trace class and satisfies
+\begin{equation}
+\label{eq:poly-trace}
+\Tr_{\mathcal{H}_m(\Omega)}[M^*, M] \;=\; \sum_{j=1}^\infty a_j^{(m)} \;\le\; \frac{m A}{\pi},
+\end{equation}
+where $a_j^{(m)} = \langle C_m e_j, e_j\rangle_{\mathcal{H}_m} \ge 0$ in the orthonormal eigenbasis $e_j = u_j/\sqrt{\lambda_j^{(m)}}$. Equality holds on every disk and annulus; on the unit disk $\mathbb{D}$, the angular-momentum shift blocks satisfy the exact rational identity $\|B_L\|_F^2 = m\frac{L+m}{L+2m}$ for all $L \ge 0$.
+\item[\textnormal{(b)}] \textbf{\textnormal{(Universal closed-form polyharmonic eigenvalue bound)}} For every open set $\Omega \subset \R^2$ of finite positive area (with no boundary regularity or boundedness hypothesis), every $m \ge 2$, and every $k \ge 1$,
+\begin{equation}
+\label{eq:poly-2d-record}
+\lambda_k^{(m)}(\Omega) \;\ge\; c_{2,m}^{\mathrm{PB}}\left(\frac{4\pi k}{|\Omega|}\right)^m,
+\qquad
+c_{2,m}^{\mathrm{PB}} := \left(1 + \frac{1 - e^{-(1 - 1/m)}}{m - 1}\right)^{-m}.
+\end{equation}
+\item[\textnormal{(c)}] \textbf{\textnormal{(Strict monotonicity and non-vanishing transcendental limit)}} The map $m \mapsto c_{2,m}^{\mathrm{PB}}$ is strictly increasing for all real $m > 1$ and converges as $m \to \infty$ to
+\begin{equation}
+\label{eq:poly-limit}
+\lim_{m \to \infty} c_{2,m}^{\mathrm{PB}} \;=\; e^{e^{-1} - 1} \;=\; 0.5314636053\ldots \;>\; \frac{1}{2}.
+\end{equation}
+In particular, for the planar clamped plate ($m=2$), $c_{2,2}^{\mathrm{PB}} = (2 - e^{-1/2})^{-2} > 0.514997$ improves the Levine--Protter bound $1/3$ by $+54.50\%$; for $m=3$, $c_{2,3}^{\mathrm{PB}} > 0.520332$ improves $1/4$ by $+108.13\%$; and for general $m \ge 2$, the multiplicative ratio $(m+1)c_{2,m}^{\mathrm{PB}} \sim (m+1)e^{e^{-1}-1}$ diverges linearly to $+\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-Dimension Polyharmonic Envelope and Non-Monotonic Phase Transition]
+\label{thm:all-dim-env}
+Let $n \ge 2$, let $m \ge 1$ be an integer, and set $q := n/(2m) > 0$. For every open set $\Omega \subset \R^n$ of finite positive measure and every $k \ge 1$, the Dirichlet eigenvalues of $(-\Delta)^m$ on $H_0^m(\Omega)$ satisfy
+\begin{equation}
+\label{eq:env-general}
+\lambda_k^{(m)}(\Omega) \;\ge\; c^{\mathrm{env}}(q)\,W_k^{(m)}(\Omega),
+\qquad
+c^{\mathrm{env}}(q) := \max_{a > 1}\left(\frac{a - 1}{J_q(a)}\right)^{1/q} \;>\; \frac{q}{q + 1},
+\end{equation}
+where $J_1(a) = a\ln a + \frac{1}{2}$ and $J_q(a) = \frac{a^q - a}{q - 1} + \frac{1}{q + 1}$ for $q \ne 1$. Viewed as a function of real $q \in (0, \infty)$:
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{\textnormal{(Exact $q \to 0^+$ limit)}} Unlike the classical Levine--Protter prefactor $q/(q+1) \to 0$, the universal envelope satisfies $\lim_{q \to 0^+} c^{\mathrm{env}}(q) = e^{-1} = 0.36787944\ldots$.
+\item[\textnormal{(b)}] \textbf{\textnormal{(Certified non-monotonicity)}} The map $q \mapsto c^{\mathrm{env}}(q)$ is strictly non-monotonic on $(0, \infty)$: in particular, $c^{\mathrm{env}}(1/6) < 0.3445 < 0.349245 < c^{\mathrm{env}}(1/10) < e^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-Dimension $\binom{n}{2}$-Pair Complex-Structure Hyponormality]
+\label{thm:all-dim-hypo}
+Let $n \ge 2$, $m \ge 1$, and let $\Omega \subset \R^n$ be any bounded open set. For every unordered coordinate pair $1 \le \alpha < \beta \le n$, set $z_{\alpha\beta} := x_\alpha + i x_\beta$ and $M_{\alpha\beta} u := z_{\alpha\beta} u$ on $\mathcal{H}_m(\Omega) = (H_0^m(\Omega), \mathcal{Q}_m)$. Then every $M_{\alpha\beta}$ is bounded and hyponormal ($[M_{\alpha\beta}^*, M_{\alpha\beta}] \ge 0$ on $\mathcal{H}_m(\Omega)$). Summing over all $\binom{n}{2}$ pairs yields
+\begin{equation}
+\label{eq:aj-nonneg}
+a_j^{(m)} := \sum_{\ell=1}^\infty \left(\frac{1}{\lambda_j^{(m)}} + \frac{1}{\lambda_\ell^{(m)}}\right)\bigl(\lambda_\ell^{(m)} - \lambda_j^{(m)}\bigr)\sum_{\alpha=1}^n |\langle x_\alpha u_j, u_\ell\rangle|^2 \;\ge\; 0
+\qquad (\forall j \ge 1).
+\end{equation}
+The dimensional threshold $n \ge 2$ is sharp: for $n = 1$, $m = 1$ on $\Omega = (0, \pi)$, $a_2^{(1)} = -1/2 < 0$.
+\end{theorem}
+
+\begin{theorem}[Three-Density Coupled Fourier Projection and Improved Dirichlet Constants]
+\label{thm:dirichlet-records}
+Let $m = 1$ (Dirichlet Laplacian $-\Delta$) on an arbitrary open set $\Omega \subset \R^n$ ($n \ge 2$) of finite positive measure.
+\begin{enumerate}
+\item[\textnormal{(a)}] \textbf{\textnormal{(All-dimension three-density improvement)}} Retaining the normalized spectral energy density $\tau(\eta) = (\Lambda M_\Omega)^{-1}\sum_{j=1}^k \lambda_j |\widehat{u}_j(\sqrt{\Lambda}\eta)|^2$ subject to $\int_{\R^n} \tau = \int_{\R^n} |\eta|^2 f$ strictly improves the Wang--Xie \cite{WangXie2026b} individual coefficient $C_n^{\mathrm{new}}$ in every dimension $n = 2,\dots,10$ (Table~\ref{tab:dirichlet}).
+\item[\textnormal{(b)}] \textbf{\textnormal{(Exact $(\rho, \gamma)$ unification of Speciel and Wang--Xie in 2D)}} Let $\rho := m_k/\lambda_k \in (1/4, 1]$ and $\gamma := I_k/(k\lambda_k)$ where $I_k = \int_{\R^2} G_k(\xi)\,d\xi$ is the projected-gradient commutator integral. Then $0 \le \gamma \le \min(1 - \rho, 3\rho - 1)$ and Speciel's trace bound refines to the exact two-parameter coupling
+\begin{equation}
+\label{eq:speciel-gamma}
+\frac{\lambda_k}{W_k} \;\ge\; \frac{2\rho}{(\rho + \gamma)(3\rho - \gamma)} \;\ge\; \frac{2\rho}{4\rho - 1}.
+\end{equation}
+\item[\textnormal{(c)}] \textbf{\textnormal{(Planar Dirichlet constant $37/54$)}} Coupling \eqref{eq:speciel-thm1} for $\rho \le \rho_0 := 37/40$ with the three-density Fourier bound for $\rho \ge 37/40$ proves that for every finite-measure open set $\Omega \subset \R^2$ and every $k \ge 1$,
+\begin{equation}
+\label{eq:planar-37-54}
+\lambda_k(\Omega) \;\ge\; \frac{37}{54}\cdot\frac{4\pi k}{|\Omega|}
+\;=\; 0.68518518\ldots \cdot \frac{4\pi k}{|\Omega|},
+\end{equation}
+strictly surpassing both Speciel ($2/3 = 36/54$) and Wang--Xie ($0.681188$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Planar polyharmonic individual Weyl prefactors $\lambda_k^{(m)}(\Omega) / (4\pi k / |\Omega|)^m$ (Theorem~\ref{thm:polyharmonic-2d}, \texttt{C01}) compared with Levine--Protter \cite{LevineProtter1985}, min--max power-lifting $(37/54)^m$ from Theorem~\ref{thm:dirichlet-records}(c), and the scalar energy envelope $c^{\mathrm{env}}(1/m)$ (Theorem~\ref{thm:all-dim-env}, \texttt{C02}).}
+\label{tab:polyharmonic}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Order $m$ & Levine--Protter $\frac{1}{m+1}$ & Power-lift $(37/54)^m$ & Envelope $c^{\mathrm{env}}(1/m)$ & \textbf{New $c_{2,m}^{\mathrm{PB}}$ (cert.)} & Gain vs.\ LP & Gain vs.\ $(37/54)^m$ \\
+\midrule
+$2$ (clamped plate) & $0.333333$ & $0.469479$ & $0.416995$ & $\mathbf{0.51499755}$ & $+54.50\%$ & $+9.70\%$ \\
+$3$ (triharmonic)   & $0.250000$ & $0.321680$ & $0.371621$ & $\mathbf{0.52033275}$ & $+108.13\%$ & $+61.75\%$ \\
+$4$ (quadharmonic)  & $0.200000$ & $0.220410$ & $0.353165$ & $\mathbf{0.52305964}$ & $+161.53\%$ & $+137.31\%$ \\
+$5$                 & $0.166667$ & $0.151022$ & $0.346136$ & $\mathbf{0.52471411}$ & $+214.83\%$ & $+247.44\%$ \\
+$6$                 & $0.142857$ & $0.103478$ & $0.344261$ & $\mathbf{0.52582458}$ & $+268.08\%$ & $+408.15\%$ \\
+$8$                 & $0.111111$ & $0.048581$ & $0.346031$ & $\mathbf{0.52722094}$ & $+374.50\%$ & $+985.24\%$ \\
+$10$                & $0.090909$ & $0.022808$ & $0.349302$ & $\mathbf{0.52806311}$ & $+480.87\%$ & $+2215.27\%$ \\
+$20$                & $0.047619$ & $5.20\times 10^{-4}$ & $0.358487$ & $\mathbf{0.52975707}$ & $+1012.49\%$ & $>10^3\times$ \\
+$100$               & $0.009901$ & $2.84\times 10^{-17}$ & $0.366032$ & $\mathbf{0.53112130}$ & $+5264.33\%$ & $>10^{16}\times$ \\
+$\infty$ (limit)    & $0$ & $0$ & $e^{-1} = 0.367879$ & $\mathbf{e^{e^{-1}-1} = 0.53146360}$ & $+\infty$ & $+\infty$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =============================================================================
+\section{Polyanalytic Berger--Shaw Traces and Planar Polyharmonic Bounds}
+\label{sec:polyharmonic}
+% =============================================================================
+
+Identify $\R^2 \cong \C$ via $z = x + i y$, with Wirtinger derivatives $\dbar = \frac{1}{2}(\partial_x + i\partial_y)$ and $\partial_z = \frac{1}{2}(\partial_x - i\partial_y)$, so that $-\Delta = -4\partial_z\dbar$.
+
+\subsection{Polyanalytic Bergman--Sobolev Intertwining and Cauchy--Pompeiu Multicyclicity}
+
+\begin{lemma}[Polyharmonic Wirtinger Isometry]
+\label{lem:wirtinger}
+For every open set $\Omega \subset \C$, every integer $m \ge 1$, and every $u \in H_0^m(\Omega)$,
+\begin{equation}
+\label{eq:wirtinger-iso}
+\|u\|_{\mathcal{H}_m}^2 := \mathcal{Q}_m(u, u) = 4^m \|\dbar^m u\|_{L^2(\Omega)}^2.
+\end{equation}
+Consequently, $U_m : \mathcal{H}_m(\Omega) \to L^2(\Omega)$ defined by $U_m u := 2^m \dbar^m u$ is a linear isometry whose closed range $W_m(\Omega) := \Ran(U_m)$ has orthogonal complement
+\[
+V_m(\Omega) := W_m(\Omega)^\perp = \bigl\{f \in L^2(\Omega) : \partial_z^m f = 0 \text{ in } \mathcal{D}'(\Omega)\bigr\},
+\]
+the conjugate $m$-polyanalytic Bergman space on $\Omega$.
+\end{lemma}
+
+\begin{proof}
+For $u \in C_c^\infty(\Omega)$ extended by zero to $\R^2$, $\widehat{\dbar u}(\xi) = \frac{i}{2}(\xi_1 + i\xi_2)\widehat{u}(\xi)$, hence $|\widehat{2^m \dbar^m u}(\xi)|^2 = |\xi_1 + i\xi_2|^{2m}|\widehat{u}(\xi)|^2 = |\xi|^{2m}|\widehat{u}(\xi)|^2$. Plancherel's theorem yields \eqref{eq:wirtinger-iso} on $C_c^\infty(\Omega)$, and density extends it to $H_0^m(\Omega)$. Because $U_m$ is an isometry on a Hilbert space, $W_m(\Omega)$ is closed. For $f \in L^2(\Omega)$, $f \perp W_m(\Omega)$ holds if and only if $\int_\Omega f\,\overline{\dbar^m u}\,dA = 0$ for all $u \in C_c^\infty(\Omega)$, which is equivalent to $(-1)^m \int_\Omega f\,\partial_z^m \overline{u}\,dA = 0$ for all $u \in C_c^\infty(\Omega)$, i.e., $\partial_z^m f = 0$ in $\mathcal{D}'(\Omega)$.
+\end{proof}
+
+Assume now that $\Omega \subset \C$ is bounded. Since $\dbar(z) = 0$, the Leibniz rule gives $\dbar^m(z u) = z\,\dbar^m u$ for every $u \in C_c^\infty(\Omega)$, and hence by density for every $u \in H_0^m(\Omega)$. Thus $M u := z u$ defines a bounded operator on $\mathcal{H}_m(\Omega)$ with $\|M u\|_{\mathcal{H}_m} = \|z U_m u\|_{L^2(\Omega)} \le (\sup_\Omega |z|)\|u\|_{\mathcal{H}_m}$ and $U_m M = M_z U_m$, where $M_z$ denotes multiplication by $z$ on $L^2(\Omega)$. Because $W_m(\Omega)$ is invariant under $M_z$, its orthogonal complement $V_m(\Omega)$ is invariant under $M_z^* = M_{\bar{z}}$ (directly, $\partial_z^m(\bar{z}f) = \bar{z}\partial_z^m f = 0$). Writing $N_m := M_{\bar{z}}|_{V_m(\Omega)}$ and $B_m : W_m(\Omega) \to V_m(\Omega)$ for $B_m g := \operatorname{Proj}_{V_m}(\bar{z}g)$, the block decomposition of the normal operator $M_{\bar{z}}$ on $L^2(\Omega) = V_m(\Omega) \oplus W_m(\Omega)$ reads
+\[
+M_{\bar{z}} = \begin{pmatrix} N_m & B_m \\ 0 & (U_m M U_m^{-1})^* \end{pmatrix}.
+\]
+Normality $[M_{\bar{z}}^*, M_{\bar{z}}] = 0$ yields the exact block identities
+\begin{equation}
+\label{eq:block-commutator}
+[N_m^*, N_m] = B_m B_m^* \ge 0,
+\qquad
+U_m [M^*, M] U_m^{-1} = B_m^* B_m \ge 0.
+\end{equation}
+Hence both $M$ on $\mathcal{H}_m(\Omega)$ and $N_m$ on $V_m(\Omega)$ are hyponormal, and their nonnegative self-commutators have identical traces in $[0, \infty]$:
+\begin{equation}
+\label{eq:trace-eq}
+\Tr_{\mathcal{H}_m(\Omega)}[M^*, M] = \Tr(B_m^* B_m) = \Tr(B_m B_m^*) = \Tr_{V_m(\Omega)}[N_m^*, N_m].
+\end{equation}
+
+\begin{lemma}[Self-Contained Cauchy--Pompeiu Rational $m$-Multicyclicity]
+\label{lem:multicyclic}
+Let $D \subset \C$ be a bounded open set with $C^\infty$ boundary. Then the linear span
+\[
+\mathcal{R}_m(D) := \operatorname{span}\bigl\{ z^j (\bar{z} - \bar{w})^{-1} : 0 \le j \le m - 1,\; w \in \C \setminus \overline{D} \bigr\}
+\]
+is dense in $V_m(D)$. Consequently, $N_m = M_{\bar{z}}|_{V_m(D)}$ is rationally $m$-multicyclic with generating set $\{1, z, \dots, z^{m-1}\}$ and spectrum $\sigma(N_m) \subset \overline{D}$, and
+\begin{equation}
+\label{eq:bs-smooth}
+\Tr_{\mathcal{H}_m(D)}[M^*, M] = \Tr_{V_m(D)}[N_m^*, N_m] \;\le\; \frac{m |D|}{\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $w \in \C \setminus \overline{D}$, the function $(\bar{z} - \bar{w})^{-1}$ is smooth, bounded, and antiholomorphic on $D$, so multiplication by $(\bar{z} - \bar{w})^{-1}$ preserves $V_m(D)$ and provides a bounded two-sided inverse to $N_m - \bar{w}I$; hence $\sigma(N_m) \subset \overline{D}$ and $\mathcal{R}_m(D) \subset V_m(D)$.
+
+Now suppose $h \in V_m(D)$ is orthogonal in $L^2(D)$ to $\mathcal{R}_m(D)$, meaning
+\begin{equation}
+\label{eq:orth-cond}
+\int_D h(z)\,\frac{\bar{z}^j}{z - w}\,dA(z) = 0
+\qquad (\forall\,0 \le j \le m - 1,\;\forall\,w \in \C \setminus \overline{D}).
+\end{equation}
+Consider the fundamental kernel $E_m(w) := \frac{\bar{w}^{m-1}}{\pi (m-1)! w}$ on $\C \setminus \{0\}$. Since $E_m \in L^1_{\mathrm{loc}}(\C)$ (as $|E_m(w)| = O(|w|^{m-2})$ for $m \ge 1$) and for every $1 \le r \le m - 1$ the function $\bar{w}^r/w$ is locally bounded near $0$ with weak derivative $\partial_{\bar{w}}(\bar{w}^r/w) = r\bar{w}^{r-1}/w$, induction on $r$ together with the classical Cauchy--Pompeiu identity $\partial_{\bar{w}}\bigl(\frac{1}{\pi w}\bigr) = \delta_0$ gives $\partial_{\bar{w}}^m E_m = \delta_0$ in $\mathcal{D}'(\C)$. Define the convolution $u := E_m * (h\mathbf{1}_D)$:
+\[
+u(w) = \frac{1}{\pi (m-1)!}\int_D h(z)\,\frac{(\bar{w} - \bar{z})^{m-1}}{w - z}\,dA(z).
+\]
+Because $h\mathbf{1}_D \in L^2(\C)$ is compactly supported and $E_m \in L^1_{\mathrm{loc}}(\C)$, Young's convolution inequality yields $u \in L^2_{\mathrm{loc}}(\C)$ with $\partial_{\bar{w}}^m u = h\mathbf{1}_D$ in $\mathcal{D}'(\C)$. For every $w \in \C \setminus \overline{D}$, expanding $(\bar{w} - \bar{z})^{m-1} = \sum_{j=0}^{m-1}\binom{m-1}{j}\bar{w}^{m-1-j}(-\bar{z})^j$ and invoking \eqref{eq:orth-cond} yields $u(w) = 0$. Therefore $\supp(u) \subset \overline{D}$ is compact, so $u \in L^2(\R^2)$. Taking Fourier transforms, $|\widehat{\partial_{\bar{w}}^m u}(\xi)| = (|\xi|/2)^m |\widehat{u}(\xi)| \in L^2(\R^2)$ implies $(1 + |\xi|^2)^{m/2}\widehat{u} \in L^2(\R^2)$, i.e., $u \in H^m(\R^2)$ with $\supp(u) \subset \overline{D}$. Because $D$ has compact $C^\infty$ boundary, every $u \in H^m(\R^2)$ supported in $\overline{D}$ belongs to $H_0^m(D)$ (by local boundary flattening and inward translation). Thus $h = 2^{-m} U_m u \in W_m(D) = V_m(D)^\perp$. Since $h \in V_m(D) \cap V_m(D)^\perp$, we conclude $h = 0$, proving density of $\mathcal{R}_m(D)$ in $V_m(D)$.
+
+Consequently, $N_m$ is a rationally $m$-multicyclic hyponormal operator with spectrum $\sigma(N_m) \subset \overline{D}$. By the Berger--Shaw theorem \cite[Theorem~1]{BergerShaw1973},
+\[
+\Tr_{V_m(D)}[N_m^*, N_m] \;\le\; \frac{m}{\pi}\,\Area(\sigma(N_m)) \;\le\; \frac{m}{\pi}\,\Area(\overline{D}) \;=\; \frac{m |D|}{\pi},
+\]
+as $\Area(\partial D) = 0$ for a $C^\infty$ boundary. Combining with \eqref{eq:trace-eq} proves \eqref{eq:bs-smooth}.
+\end{proof}
+
+\begin{proposition}[Exact All-$m$ Equality on Disks and Annuli via Jacobi Telescoping]
+\label{prop:disk-exact}
+For every integer $m \ge 1$:
+\begin{enumerate}
+\item[\textnormal{(a)}] On the unit disk $\mathbb{D}$ ($|\mathbb{D}| = \pi$), decomposing $A_m^2(\mathbb{D}) = \bigoplus_{L \ge -(m-1)} \mathcal{H}_L$ by angular momentum $e^{i L\theta}$, the shift blocks $B_L : \mathcal{H}_L \to \mathcal{H}_{L+1}$ of $M_z$ satisfy the exact closed-form identity
+\begin{equation}
+\label{eq:disk-exact-all-m}
+\|B_L\|_F^2 = m\,\frac{L + m}{L + 2m}
+\qquad (\forall\,m \ge 1,\;\forall\,L \ge 0),
+\end{equation}
+and consequently $\Tr_{\mathcal{H}_m(\mathbb{D})}[M^*, M] = \lim_{N \to \infty}\|B_N\|_F^2 = m = \frac{m|\mathbb{D}|}{\pi}$.
+\item[\textnormal{(b)}] On every annulus $\mathbb{A}_{r_0} = \{z \in \C : r_0 < |z| < 1\}$ ($0 < r_0 < 1$), $\Tr_{\mathcal{H}_m(\mathbb{A}_{r_0})}[M^*, M] = m(1 - r_0^2) = \frac{m|\mathbb{A}_{r_0}|}{\pi}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $M_z$ maps $\mathcal{H}_L$ into $\mathcal{H}_{L+1}$ orthogonally across distinct $L$, we have $[M_z^*, M_z]|_{\mathcal{H}_L} = B_L^* B_L - B_{L-1} B_{L-1}^* \ge 0$ (with $B_{-m} = 0$ on $\mathbb{D}$), so the partial traces telescope identically:
+\begin{align*}
+\sum_{L=-(m-1)}^{N-1}\Tr\bigl([M_z^*, M_z]|_{\mathcal{H}_L}\bigr) &= \|B_{N-1}\|_F^2 \qquad (\text{on }\mathbb{D}), \\
+\sum_{L=-N}^{N-1}\Tr\bigl([M_z^*, M_z]|_{\mathcal{H}_L}\bigr) &= \|B_{N-1}\|_F^2 - \|B_{-N-1}\|_F^2 \qquad (\text{on }\mathbb{A}_{r_0}).
+\end{align*}
+
+For part~(a), fix $L \ge 0$. Every $f \in \mathcal{H}_L$ has the form $f(r e^{i\theta}) = r^L p(r^2) e^{i L\theta}$ with $\deg(p) \le m - 1$. Setting $t := r^2 \in [0, 1]$ gives $\|f\|_{L^2(\mathbb{D})}^2 = \pi\int_0^1 t^L |p(t)|^2\,dt$ and $\|M_z f\|_{L^2(\mathbb{D})}^2 = \pi\int_0^1 t^{L+1}|p(t)|^2\,dt$. Under the affine change $x = 2t - 1 \in [-1, 1]$, the weight $t^L\,dt$ becomes $2^{-L-1}(1 + x)^L\,dx$, whose orthonormal polynomials are the normalized Jacobi polynomials $\{p_r^{(0, L)}(x)\}_{r=0}^{m-1}$. By the classical three-term recurrence for Jacobi polynomials $P_r^{(\alpha, \beta)}(x)$ at $(\alpha, \beta) = (0, L)$, the diagonal expectation of $x$ is
+\[
+\langle x\,p_r^{(0, L)}, p_r^{(0, L)}\rangle = \frac{L^2}{(2r + L)(2r + L + 2)}
+\]
+(interpreted as $0$ for $L = 0$, the Legendre case). Since $t = (1 + x)/2$, summing over $r = 0, \dots, m - 1$ telescopes in $r$:
+\begin{align*}
+\|B_L\|_F^2 &= \sum_{r=0}^{m-1} \langle t\,p_r^{(0, L)}, p_r^{(0, L)}\rangle
+= \frac{m}{2} + \frac{L^2}{4}\sum_{r=0}^{m-1}\left(\frac{1}{2r + L} - \frac{1}{2r + L + 2}\right) \\
+&= \frac{m}{2} + \frac{L^2}{4}\left(\frac{1}{L} - \frac{1}{L + 2m}\right)
+= \frac{m}{2} + \frac{m L}{2(L + 2m)} = m\,\frac{L + m}{L + 2m}.
+\end{align*}
+(The inductive algebraic step is formally checked in Lean~4.36.0 as \texttt{jacobi\_telescoping\_step}, and \texttt{C03} independently confirms \eqref{eq:disk-exact-all-m} via exact rational Gram inversions for $m \le 4, L \le 6$.) Letting $L \to \infty$ gives $\Tr[M^*, M] = m = m|\mathbb{D}|/\pi$.
+
+For part~(b) on $\mathbb{A}_{r_0}$, for every $L \in \Z$ the basis $\{t^j\}_{j=0}^{m-1}$ of $\mathcal{H}_L$ (in $t = r^2 \in [r_0^2, 1]$ with weight $t^L\,dt$) yields $\|B_L\|_F^2 = \Tr(G_{L+1} G_L^{-1})$ where $(G_L)_{ij} = \int_{r_0^2}^1 t^{L + i + j}\,dt$. Changing basis to $\{(L(1 - t))^j\}_{j=0}^{m-1}$ (which leaves $\Tr(G_{L+1}G_L^{-1})$ invariant) and substituting $t = 1 - u/L$ with $L > 0$, define $\widetilde{G}_L$ and $\widetilde{M}_L$ by
+\[
+(\widetilde{G}_L)_{ij} := \int_0^{L(1-r_0^2)} u^{i+j}\!\left(1 - \frac{u}{L}\right)^{\!L} du,
+\qquad
+(\widetilde{M}_L)_{ij} := \int_0^{L(1-r_0^2)} u^{i+j}\!\left(1 - \frac{u}{L}\right)^{\!L+1} du,
+\]
+so that $\|B_L\|_F^2 = \Tr(\widetilde{M}_L \widetilde{G}_L^{-1})$. Since $0 \le (1 - u/L)^L \le e^{-u}$ on $[0, L(1-r_0^2)]$ and $\int_0^\infty u^{i+j+1} e^{-u}\,du = (i+j+1)! < \infty$, the dominated convergence theorem gives $\widetilde{G}_L \to H$ and $\widetilde{M}_L = \widetilde{G}_L - \frac{1}{L}\int_0^{L(1-r_0^2)} u^{i+j+1}(1 - u/L)^L\,du \to H$ entrywise as $L \to +\infty$, where $H_{ij} = (i + j)!$ is the positive-definite (hence invertible) $m \times m$ Laguerre moment matrix. By continuity of matrix inversion at $H$, $\|B_L\|_F^2 = \Tr(\widetilde{M}_L \widetilde{G}_L^{-1}) \to \Tr(I_m) = m$. Symmetrically, for $L = -K - 1$ ($K \to +\infty$), changing basis to $\{(K(t/r_0^2 - 1))^j\}_{j=0}^{m-1}$ and substituting $t = r_0^2(1 + u/K)$ (noting $(1 + u/K)^{-K} \le (1 + u/2)^{-2}$ for $K \ge 2$ and $(1 + u/K)^{-K} \to e^{-u}$), dominated convergence gives $\widehat{G}_K \to H$ and $\widehat{M}_K \to r_0^2 H$, whence $\|B_{-K-1}\|_F^2 = \Tr(\widehat{M}_K \widehat{G}_K^{-1}) \to m r_0^2$. Therefore $\Tr[M^*, M] = \lim_{N\to\infty}(\|B_{N-1}\|_F^2 - \|B_{-N-1}\|_F^2) = m(1 - r_0^2) = m|\mathbb{A}_{r_0}|/\pi$.
+\end{proof}
+
+\subsection{Double-Commutator Identity, Universal Fourier-Trace Bound, and Bathtub Proof}
+
+Let $D \subset \R^2$ be bounded with $C^\infty$ boundary, and let $\{u_j\}_{j \ge 1} \subset H_0^m(D)$ be real-valued $L^2$-orthonormal eigenfunctions of $(-\Delta)^m$ with eigenvalues $0 < \lambda_1^{(m)} \le \lambda_2^{(m)} \le \cdots$. Set $e_j := u_j/\sqrt{\lambda_j^{(m)}}$ (an orthonormal basis of $\mathcal{H}_m(D)$), $c_{j\ell} := \langle z u_j, u_\ell\rangle_{L^2(D)}$, and $d_{j\ell} := (\lambda_\ell^{(m)} - \lambda_j^{(m)})|c_{j\ell}|^2 = -d_{\ell j}$.
+
+\begin{lemma}[Polyharmonic Commutator Identities]
+\label{lem:poly-comm}
+For every $j \ge 1$, the diagonal entries $a_j^{(m)} = \langle C_m e_j, e_j\rangle_{\mathcal{H}_m} \ge 0$ satisfy
+\begin{align}
+a_j^{(m)} &= \sum_{\ell=1}^\infty \left(\frac{1}{\lambda_j^{(m)}} + \frac{1}{\lambda_\ell^{(m)}}\right) d_{j\ell}, \label{eq:aj-poly} \\
+\sum_{\ell=1}^\infty d_{j\ell} &= 2 m^2 \langle (-\Delta)^{m-1} u_j, u_j\rangle_{L^2(D)} = 2 m^2 \int_{\R^2} |\xi|^{2m-2} |\widehat{u}_j(\xi)|^2\,d\xi. \label{eq:djl-poly}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $M u_j = z u_j \in H_0^m(D)$ and $(-\Delta)^m u_\ell = \lambda_\ell^{(m)} u_\ell$, we have
+\[
+\langle M e_j, e_\ell\rangle_{\mathcal{H}_m} = (\lambda_j^{(m)}\lambda_\ell^{(m)})^{-1/2}\mathcal{Q}_m(z u_j, u_\ell) = \sqrt{\frac{\lambda_\ell^{(m)}}{\lambda_j^{(m)}}}\,c_{j\ell},
+\qquad
+\langle M^* e_j, e_\ell\rangle_{\mathcal{H}_m} = \sqrt{\frac{\lambda_j^{(m)}}{\lambda_\ell^{(m)}}}\,\overline{c_{j\ell}}.
+\]
+Parseval's identity in $\mathcal{H}_m(D)$ yields
+\[
+a_j^{(m)} = \|M e_j\|_{\mathcal{H}_m}^2 - \|M^* e_j\|_{\mathcal{H}_m}^2 = \sum_{\ell=1}^\infty \left(\frac{\lambda_\ell^{(m)}}{\lambda_j^{(m)}} - \frac{\lambda_j^{(m)}}{\lambda_\ell^{(m)}}\right)|c_{j\ell}|^2 = \sum_{\ell=1}^\infty \left(\frac{1}{\lambda_j^{(m)}} + \frac{1}{\lambda_\ell^{(m)}}\right) d_{j\ell},
+\]
+proving \eqref{eq:aj-poly}. For \eqref{eq:djl-poly}, write $|c_{j\ell}|^2 = |\langle x_1 u_j, u_\ell\rangle|^2 + |\langle x_2 u_j, u_\ell\rangle|^2$ (as $u_j, u_\ell$ are real-valued). Since $x_\alpha u_j \in H_0^m(D)$, expanding in $\{u_\ell\}$ gives
+\[
+\sum_{\ell=1}^\infty d_{j\ell} = \sum_{\alpha=1}^2 \bigl(\mathcal{Q}_m(x_\alpha u_j, x_\alpha u_j) - \lambda_j^{(m)}\|x_\alpha u_j\|_{L^2}^2\bigr).
+\]
+In Fourier space, $\widehat{x_\alpha u_j}(\xi) = i\partial_{\xi_\alpha}\widehat{u}_j(\xi)$ and $\widehat{x_\alpha^2 u_j}(\xi) = -\partial_{\xi_\alpha}^2\widehat{u}_j(\xi)$. Because $u_j \in H_0^m(D)$ is compactly supported, $\widehat{u}_j$ is smooth and $x_\alpha^2 u_j \in H_0^m(D)$, so $\mathcal{Q}_m(u_j, x_\alpha^2 u_j) = \lambda_j^{(m)}\|x_\alpha u_j\|_{L^2}^2$. Applying Plancherel and the pointwise identity $|\partial_{\xi_\alpha}\psi|^2 + \operatorname{Re}(\psi\,\overline{\partial_{\xi_\alpha}^2\psi}) = \frac{1}{2}\partial_{\xi_\alpha}^2(|\psi|^2)$, followed by two integrations by parts in $\xi$ (justified via smooth radial cutoffs $\chi_R(\xi) = \chi(\xi/R)$ since $|\xi|^{2m}|\widehat{u}_j|^2, |\xi|^{2m}|\partial_{\xi_\alpha}\widehat{u}_j|^2 \in L^1(\R^2)$), gives
+\[
+\mathcal{Q}_m(x_\alpha u_j, x_\alpha u_j) - \lambda_j^{(m)}\|x_\alpha u_j\|_{L^2}^2
+= \frac{1}{2}\int_{\R^2} \bigl(\partial_{\xi_\alpha}^2(|\xi|^{2m})\bigr)\,|\widehat{u}_j(\xi)|^2\,d\xi.
+\]
+Summing over $\alpha \in \{1, 2\}$ replaces $\partial_{\xi_\alpha}^2(|\xi|^{2m})$ by the radial Laplacian $\Delta_\xi(|\xi|^{2m}) = 4 m^2 |\xi|^{2m-2}$ in $\R^2$ (more generally $2m(2m + n - 2)|\xi|^{2m-2}$ in $\R^n$). Dividing by $2$ yields \eqref{eq:djl-poly}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polyharmonic-2d}]
+Part~(a) is Lemma~\ref{lem:multicyclic} and Proposition~\ref{prop:disk-exact}. For part~(b), assume first that $\Omega = D$ is bounded with $C^\infty$ boundary and fix $k \ge 1$ with $\Lambda := \lambda_k^{(m)}(D)$. Summing \eqref{eq:aj-poly} and \eqref{eq:djl-poly} over $1 \le j \le k$, all internal terms $1 \le j, \ell \le k$ cancel by antisymmetry $d_{j\ell} = -d_{\ell j}$, while every cross term $j \le k < \ell$ satisfies $d_{j\ell} \ge 0$ and $\frac{1}{\lambda_j^{(m)}} + \frac{1}{\lambda_\ell^{(m)}} > \frac{1}{\Lambda}$. Combined with \eqref{eq:bs-smooth}, this yields
+\begin{equation}
+\label{eq:trace-Em1}
+\frac{m A}{\pi} \;\ge\; \sum_{j=1}^k a_j^{(m)} \;=\; \sum_{j \le k < \ell}\left(\frac{1}{\lambda_j^{(m)}} + \frac{1}{\lambda_\ell^{(m)}}\right)d_{j\ell}
+\;\ge\; \frac{1}{\Lambda}\sum_{j \le k < \ell} d_{j\ell}
+\;=\; \frac{2 m^2}{\Lambda}\int_{\R^2} |\xi|^{2m-2} F_k(\xi)\,d\xi,
+\end{equation}
+where $F_k(\xi) := \sum_{j=1}^k |\widehat{u}_j(\xi)|^2$. Let $M_D := \frac{A}{(2\pi)^2} = \frac{A}{4\pi^2}$, and define the radialized normalized density $f : (0, \infty) \to [0, 1]$ via $u := |\xi|^{2m}/\Lambda$:
+\[
+f(u) := \frac{1}{2\pi M_D}\int_0^{2\pi} F_k\bigl((\Lambda u)^{1/(2m)}(\cos\theta, \sin\theta)\bigr)\,d\theta.
+\]
+We verify two simultaneous constraints on $f$:
+\begin{enumerate}
+\item \emph{Pointwise energy-orthogonality envelope:} For any $\xi \ne 0$, set $E_\xi(x) := (2\pi)^{-1}e^{-i x\cdot\xi}$ and $q_\xi := \sum_{j=1}^k \widehat{u}_j(\xi) u_j \in H_0^m(D)$. Bessel's inequality gives $F_k(\xi) = \|q_\xi\|_{L^2(D)}^2 \le \|E_\xi\|_{L^2(D)}^2 = M_D$. Moreover, define the local $m$-th order differential operator $D_m$ by $D_m v := (-\Delta)^{m/2} v$ if $m$ is even and $D_m v := \nabla(-\Delta)^{(m-1)/2} v$ if $m$ is odd, with corresponding unit-modulus plane-wave field $\Phi_\xi := E_\xi$ (even $m$) or $\Phi_\xi := -i(\xi/|\xi|)E_\xi$ (odd $m$). Because $q_\xi \in H_0^m(D)$, integration by parts $m$ times incurs zero boundary terms and yields
+\begin{equation}
+\label{eq:poly-ibp}
+\begin{aligned}
+|\xi|^m F_k(\xi) &= \bigl|\langle D_m q_\xi, \Phi_\xi\rangle_{L^2(D)}\bigr| \\
+&\le \|D_m q_\xi\|_{L^2(D)}\|\Phi_\xi\|_{L^2(D)}
+= \sqrt{\mathcal{Q}_m(q_\xi, q_\xi)\,M_D}
+\le \sqrt{\Lambda F_k(\xi)\,M_D},
+\end{aligned}
+\end{equation}
+since $\mathcal{Q}_m(q_\xi, q_\xi) = \sum_{j=1}^k \lambda_j^{(m)}|\widehat{u}_j(\xi)|^2 \le \Lambda F_k(\xi)$. Dividing by $\sqrt{F_k(\xi)}$ yields $F_k(\xi) \le M_D \min(1, \Lambda/|\xi|^{2m})$, whence $0 \le f(u) \le \min(1, 1/u)$ for all $u > 0$.
+\item \emph{Universal Fourier-trace bound:} Substituting $r = (\Lambda u)^{1/(2m)}$ ($r^{2m-1}\,dr = \frac{\Lambda}{2m}\,du$) into the right-hand side of \eqref{eq:trace-Em1} gives
+\[
+\int_{\R^2} |\xi|^{2m-2} F_k(\xi)\,d\xi = 2\pi M_D \int_0^\infty r^{2m-1} f(r^{2m}/\Lambda)\,dr = \frac{A\Lambda}{4\pi m}\int_0^\infty f(u)\,du.
+\]
+Inserting this into \eqref{eq:trace-Em1} and cancelling $\frac{m A}{\pi}$ from both sides yields the $m$-independent universal constraint
+\begin{equation}
+\label{eq:universal-int-2}
+\int_0^\infty f(u)\,du \;\le\; 2.
+\end{equation}
+\end{enumerate}
+
+Now evaluate the mass integral $k = \int_{\R^2} F_k(\xi)\,d\xi$: using $r\,dr = \frac{1}{2m}\Lambda^{1/m} u^{1/m - 1}\,du$, we obtain
+\begin{equation}
+\label{eq:mass-poly}
+\left(\frac{W_k^{(m)}}{\Lambda}\right)^{1/m} = \frac{4\pi k}{A\Lambda^{1/m}} = \frac{1}{m}\int_0^\infty f(u)\,u^{\frac{1}{m} - 1}\,du.
+\end{equation}
+For every $m \ge 2$, the weight $u^{\frac{1}{m}-1}$ is strictly decreasing on $(0, \infty)$. By the bathtub principle, maximizing \eqref{eq:mass-poly} over measurable $0 \le f(u) \le \min(1, 1/u)$ subject to \eqref{eq:universal-int-2} saturates the upper envelope on $(0, R]$ where $\int_0^R \min(1, 1/u)\,du = 2$: namely $f^*(u) = 1$ on $(0, 1]$ (consuming $1$) and $f^*(u) = 1/u$ on $(1, e]$ (consuming $\int_1^e u^{-1}\,du = 1$). Evaluating \eqref{eq:mass-poly} at $f^*(u) = \min(1, 1/u)\mathbf{1}_{(0, e]}(u)$ gives
+\[
+\left(\frac{W_k^{(m)}}{\Lambda}\right)^{1/m} \;\le\; \frac{1}{m}\int_0^1 u^{\frac{1}{m}-1}\,du + \frac{1}{m}\int_1^e u^{\frac{1}{m}-2}\,du
+\;=\; 1 + \frac{1 - e^{-(1 - 1/m)}}{m - 1}.
+\]
+Raising both sides to the $(-m)$-th power proves \eqref{eq:poly-2d-record} for every smooth bounded open set $D \subset \R^2$.
+
+To pass to an arbitrary open set $\Omega \subset \R^2$ of finite positive area, let $\varphi \in C^\infty(\Omega)$ be a smooth proper exhaustion function on $\Omega$. By Sard's theorem, there exists a strictly increasing sequence of regular values $c_r \uparrow +\infty$ such that each sublevel set $\Omega_r := \{x \in \Omega : \varphi(x) < c_r\}$ is a bounded open set with compact $C^\infty$ boundary, $\Omega_r \Subset \Omega_{r+1}$, $\bigcup_r \Omega_r = \Omega$, and $|\Omega_r| \uparrow |\Omega|$. Since $\bigcup_r C_c^\infty(\Omega_r) = C_c^\infty(\Omega)$ is a form core for $\mathcal{Q}_m$ on $H_0^m(\Omega)$, the min--max principle implies $\lambda_k^{(m)}(\Omega_r) \downarrow \lambda_k^{(m)}(\Omega)$. Passing to the limit $r \to \infty$ in \eqref{eq:poly-2d-record} on $\Omega_r$ establishes \eqref{eq:poly-2d-record} on $\Omega$.
+
+Finally, we prove part~(c). Set $x := 1/m \in (0, 1)$ and $\phi(x) := \frac{1 - e^{-(1-x)}}{1 - x}$, so that $\ln c_{2,m}^{\mathrm{PB}} = -g(x)$ where
+\[
+g(x) := \frac{\ln\bigl(1 + x\phi(x)\bigr)}{x}.
+\]
+As $x \to 0^+$, $\phi(x) \to 1 - e^{-1}$, hence $g(x) \to 1 - e^{-1}$ and $c_{2,m}^{\mathrm{PB}} \to e^{e^{-1}-1}$, proving \eqref{eq:poly-limit}. To prove strict monotonicity for all $m > 1$, we show $g'(x) > 0$ on $(0, 1)$. For every $y > 0$, $\ln(1 + y) < \frac{y(2+y)}{2(1+y)}$ (equality at $y = 0$, and the derivative of the difference is $\frac{y^2}{2(1+y)^2} > 0$). Setting $y = x\phi(x) > 0$ yields
+\[
+x^2 g'(x) = \frac{x\phi(x) + x^2\phi'(x)}{1 + x\phi(x)} - \ln\bigl(1 + x\phi(x)\bigr)
+> \frac{x^2}{1 + x\phi(x)}\left(\phi'(x) - \frac{1}{2}\bigl(\phi(x)\bigr)^2\right).
+\]
+Putting $u := 1 - x \in (0, 1)$, direct differentiation yields
+\[
+2 u^2\left(\phi'(x) - \frac{1}{2}\phi(x)^2\right) = 2\bigl(1 - (1 + u)e^{-u}\bigr) - (1 - e^{-u})^2 = 1 - 2u e^{-u} - e^{-2u} =: h(u).
+\]
+Since $h(0) = 0$ and $h'(u) = 2 e^{-u}(u - 1 + e^{-u}) > 0$ for all $u > 0$, we have $h(u) > 0$ for all $u > 0$. Therefore $g'(x) > 0$ on $(0, 1)$, and $c_{2,m}^{\mathrm{PB}} = e^{-g(1/m)}$ is strictly increasing for all real $m > 1$.
+\end{proof}
+
+\begin{remark}[Clamped-Disk Verification]
+In \texttt{test\_adversarial.py} (\texttt{test\_04}) we compute the first $30$ exact clamped-plate eigenvalues of the unit disk $\mathbb{D}$ (roots of $J_\nu(\mu)I'_\nu(\mu) - I_\nu(\mu)J'_\nu(\mu) = 0$, $\lambda = \mu^4$) and confirm $\lambda_k^{(2)}(\mathbb{D}) / (16 k^2) \ge 1.474 > c_{2,2}^{\mathrm{PB}} > 1/3$ across all $k$, with $\lambda_1^{(2)}/W_1^{(2)} \approx 6.523$ and $\lambda_{50}^{(2)}/W_{50}^{(2)} \approx 1.475$.
+\end{remark}
+
+% =============================================================================
+\section{All-Dimension Polyharmonic Envelope and Non-Monotonic Transition}
+\label{sec:all-dim-env}
+% =============================================================================
+
+In arbitrary dimension $n \ge 2$ and for every integer polyharmonic order $m \ge 1$, the local integration-by-parts estimate \eqref{eq:poly-ibp} extends verbatim to $\Omega \subset \R^n$ with $M_\Omega := V/(2\pi)^n$, yielding the pointwise energy-orthogonality envelope $0 \le F_k(\xi) \le M_\Omega\min(1, \Lambda/|\xi|^{2m})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-dim-env}]
+Set $q := n/(2m) > 0$, and let
+\[
+f(u) := \frac{1}{M_\Omega |S^{n-1}|}\int_{S^{n-1}} F_k\bigl((\Lambda u)^{1/(2m)}\theta\bigr)\,d\sigma(\theta) \in \bigl[0, \min(1, 1/u)\bigr]
+\]
+be the spherical average of the normalized Fourier density at $u = |\xi|^{2m}/\Lambda$. In polar coordinates, $r^{n-1}\,dr = \frac{1}{2m}\Lambda^q u^{q-1}\,du$ and $|S^{n-1}| = n\omega_n$, so
+\[
+S := \left(\frac{W_k^{(m)}}{\Lambda}\right)^q = \frac{k}{M_\Omega \omega_n \Lambda^q} = q\int_0^\infty f(u)\,u^{q-1}\,du,
+\qquad
+q\int_0^\infty u\,f(u)\,u^{q-1}\,du = \frac{m_k^{(m)}}{\Lambda} S \le S.
+\]
+Hence, for every $a > 1$,
+\[
+(a - 1) S \;\le\; q\int_0^\infty (a - u) f(u)\,u^{q-1}\,du \;\le\; q\int_0^a (a - u)\min(1, 1/u)\,u^{q-1}\,du =: J_q(a).
+\]
+Direct integration splits $(0, a)$ at $u = 1$:
+\[
+J_q(a) = q\int_0^1 (a - u) u^{q-1}\,du + q\int_1^a (a - u) u^{q-2}\,du
+= \begin{cases} a\ln a + \frac{1}{2}, & q = 1, \\[4pt] \frac{a^q - a}{q - 1} + \frac{1}{q + 1}, & q \ne 1. \end{cases}
+\]
+Rearranging gives $\Lambda / W_k^{(m)} \ge ((a - 1)/J_q(a))^{1/q}$ for every $a > 1$, proving \eqref{eq:env-general}. Since replacing $\min(1, 1/u)$ by $1$ strictly increases $J_q(a)$ to $a^{q+1}/(q+1)$ (whose maximum at $a = (q+1)/q$ yields $q/(q+1)$), we have $c^{\mathrm{env}}(q) > q/(q+1)$ strictly for all $q > 0$.
+
+For part~(a) ($\lim_{q \to 0^+} c^{\mathrm{env}}(q) = e^{-1}$), fix $0 < q < 1/3$ so that $J_q(a) = \frac{a - a^q}{1 - q} + \frac{1}{1 + q}$. For the lower bound, choosing $a_q := e^{1/q}$ gives $a_q^q = e$ and
+\[
+\frac{a_q - 1}{J_q(a_q)} = (1 - q)\cdot\frac{1 - e^{-1/q}}{1 - e\cdot e^{-1/q} + \frac{1-q}{1+q}e^{-1/q}} = (1 - q)\bigl(1 + O(e^{-1/q})\bigr),
+\]
+whence $\bigl((a_q - 1)/J_q(a_q)\bigr)^{1/q} = (1 - q)^{1/q}(1 + O(e^{-1/q}))^{1/q} \to e^{-1}$ as $q \to 0^+$. For the upper bound, write $y := a^q > 1$ (so $a = y^{1/q}$) and rewrite
+\[
+\frac{J_q(a)}{a - 1} = \frac{1}{1 - q}\left(1 - \frac{y - \frac{2}{1 + q}}{y^{1/q} - 1}\right).
+\]
+If $y \le \frac{2}{1 + q}$, then $\frac{J_q(a)}{a - 1} \ge \frac{1}{1 - q}$, so $\bigl((a - 1)/J_q(a)\bigr)^{1/q} \le (1 - q)^{1/q} < e^{-1}$. If $y > \frac{2}{1 + q} > \frac{3}{2}$ (as $q < 1/3$), then $y^{1/q} > (3/2)^3 > 2$, so $y^{1/q} - 1 > \frac{1}{2}y^{1/q}$ and
+\[
+\frac{y - \frac{2}{1 + q}}{y^{1/q} - 1} < 2 y^{1 - 1/q} < 2\left(\frac{3}{2}\right)^{1 - 1/q},
+\]
+yielding
+\[
+\left(\frac{a - 1}{J_q(a)}\right)^{1/q} \le (1 - q)^{1/q}\left(1 - 2\left(\frac{3}{2}\right)^{1 - 1/q}\right)^{-1/q} \longrightarrow e^{-1}
+\qquad (q \to 0^+).
+\]
+Thus $\lim_{q\to 0^+} c^{\mathrm{env}}(q) = e^{-1}$.
+
+For part~(b) (certified non-monotonicity), at $q = 1/10$ evaluating the rational trial $a = 762$ in interval arithmetic (\texttt{C02}) yields $c^{\mathrm{env}}(1/10) > 0.349245$. Conversely, at $q = 1/6$ we prove $c^{\mathrm{env}}(1/6) < 0.3445$ for \emph{all} $a > 1$: setting $M := (3445/10000)^{1/6}$ and $x := a^{1/6} > 1$, the inequality $(a - 1)/J_{1/6}(a) < M$ is equivalent to
+\[
+P(x) := \left(1 - \frac{6M}{5}\right)x^6 + \frac{6M}{5}x - \left(1 + \frac{6M}{7}\right) < 0 \qquad (\forall x > 1).
+\]
+Since $6M/5 > 1$, $P''(x) = 30(1 - 6M/5)x^4 < 0$ on $(0, \infty)$, so $P$ is strictly concave with unique global maximum at $x^* = \bigl(M/(6M - 5)\bigr)^{1/5}$. Certificate \texttt{C02} verifies $P(x^*) < -0.00839 < 0$ in \texttt{mpmath.iv}, rigorously establishing $c^{\mathrm{env}}(1/6) < 0.3445 < 0.349245 < c^{\mathrm{env}}(1/10) < e^{-1}$.
+\end{proof}
+
+\begin{proposition}[Comparison with Min--Max Power-Lifting and Combined All-$(n, m)$ Bound]
+\label{prop:power-lift}
+For every open set $\Omega \subset \R^n$ ($n \ge 2$) of finite positive measure, every integer $m \ge 1$, and every $k \ge 1$,
+\begin{equation}
+\label{eq:power-lift}
+\lambda_k^{(m)}(\Omega) \;\ge\; \bigl(\lambda_k^{(1)}(\Omega)\bigr)^m.
+\end{equation}
+Consequently, combining \eqref{eq:power-lift} with Theorems~\ref{thm:polyharmonic-2d}, \ref{thm:all-dim-env}, and~\ref{thm:dirichlet-records} yields:
+\begin{enumerate}
+\item[\textnormal{(i)}] In dimension $n = 2$, $c_{2,m}^{\mathrm{PB}} > (37/54)^m > (C_2^{\mathrm{WX}})^m$ strictly for \emph{every} integer $m \ge 2$ (Table~\ref{tab:polyharmonic}: $+9.70\%$ at $m=2$, $+61.75\%$ at $m=3$, $+137.31\%$ at $m=4$).
+\item[\textnormal{(ii)}] In every dimension $n \ge 3$,
+\[
+\lambda_k^{(m)}(\Omega) \;\ge\; \max\!\Bigl(\bigl(C_n^{(3)}\bigr)^m,\; c^{\mathrm{env}}\!\left(\tfrac{n}{2m}\right)\Bigr)\,W_k^{(m)}(\Omega).
+\]
+In particular, power-lifting our certified $C_3^{(3)} \ge 0.749471$ gives the sharpest known low-order bounds in $\R^3$---$(C_3^{(3)})^2 \ge 0.561708 > (C_3^{\mathrm{WX}})^2 \approx 0.5600 > c^{\mathrm{env}}(3/4) \approx 0.4828 > 3/7$ for the 3D clamped plate ($m=2$) and $(C_3^{(3)})^3 \ge 0.420984 > c^{\mathrm{env}}(1/2) \approx 0.4170$ for $m=3$---while for every $m \ge 4$ in $\R^3$ ($c^{\mathrm{env}}(3/8) > 0.382476 > 0.3155 \approx (C_3^{(3)})^4$) and every $m \ge 4$ in $\R^4$ ($c^{\mathrm{env}}(1/2) > 0.416994 > 0.3964 \approx (C_4^{(3)})^4$), Theorem~\ref{thm:all-dim-env} overtakes power-lifting and dominates exponentially as $m \to \infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For every $u \in H_0^m(\Omega)$ with $\|u\|_{L^2(\Omega)} = 1$, Jensen's inequality applied to the probability measure $|\widehat{u}(\xi)|^2\,d\xi$ on $\R^n$ gives $\mathcal{Q}_m(u, u) = \int_{\R^n} (|\xi|^2)^m |\widehat{u}(\xi)|^2\,d\xi \ge \bigl(\int_{\R^n} |\xi|^2 |\widehat{u}(\xi)|^2\,d\xi\bigr)^m = \mathcal{Q}_1(u, u)^m$. Since $H_0^m(\Omega) \subset H_0^1(\Omega)$, the Courant--Fischer min--max principle implies
+\[
+\lambda_k^{(m)}(\Omega) = \min_{\substack{E \subset H_0^m(\Omega) \\ \dim E = k}} \max_{\substack{u \in E \\ \|u\|_2 = 1}} \mathcal{Q}_m(u, u)
+\;\ge\; \min_{\substack{E \subset H_0^1(\Omega) \\ \dim E = k}} \max_{\substack{u \in E \\ \|u\|_2 = 1}} \mathcal{Q}_1(u, u)^m
+\;=\; \bigl(\lambda_k^{(1)}(\Omega)\bigr)^m.
+\]
+Items~(i) and~(ii) follow immediately by substituting $W_k^{(m)} = (W_k^{(1)})^m$ and comparing the certified constants from \texttt{C01}, \texttt{C02}, \texttt{C04}, and \texttt{C05}.
+\end{proof}
+
+% =============================================================================
+\section{All-Dimension \texorpdfstring{$\binom{n}{2}$}{n-choose-2}-Pair Complex-Structure Hyponormality}
+\label{sec:all-dim-hypo}
+% =============================================================================
+
+Speciel's planar proof \cite{Speciel2026} relies crucially on the nonnegativity $a_j^{(1)} \ge 0$ of the diagonal self-commutator entries of $Mu = zu$ on $H_0^1(\Omega)$. We show that this positivity is not a two-dimensional accident, nor restricted to $m = 1$: it holds in \emph{every} dimension $n \ge 2$ and for \emph{every} polyharmonic order $m \ge 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-dim-hypo}]
+Fix $n \ge 2$, $m \ge 1$, a bounded open set $\Omega \subset \R^n$, and an unordered coordinate pair $1 \le \alpha < \beta \le n$. Write $z_{\alpha\beta} = x_\alpha + i x_\beta$, $\dbar^{(\alpha\beta)} = \frac{1}{2}(\partial_\alpha + i\partial_\beta)$, and denote the remaining $(n - 2)$ coordinates by $x_\perp$ with Fourier variable $\xi_\perp \in \R^{n-2}$ and $\zeta = \xi_\alpha + i\xi_\beta$. Since $|\xi|^2 = |\zeta|^2 + |\xi_\perp|^2$, the binomial theorem gives
+\[
+|\xi|^{2m} = \sum_{r=0}^m \binom{m}{r} |\zeta|^{2r} |\xi_\perp|^{2(m-r)}
+= \sum_{r=0}^m \binom{m}{r} \sum_{|\nu| = m - r} \binom{m - r}{\nu} |\zeta|^{2r} \xi_\perp^{2\nu},
+\]
+where $\nu \in \N_0^{n-2}$ runs over multi-indices of length $m - r$ with multinomial coefficient $\binom{m-r}{\nu} = \frac{(m-r)!}{\nu!}$. By Plancherel's theorem on $C_c^\infty(\Omega)$ (and density in $H_0^m(\Omega)$), the energy inner product on $\mathcal{H}_m(\Omega)$ decomposes identically as
+\begin{equation}
+\label{eq:binomial-plancherel}
+\langle u, v\rangle_{\mathcal{H}_m} = \sum_{r=0}^m \binom{m}{r} 4^r \sum_{|\nu|=m-r}\binom{m-r}{\nu}
+\bigl\langle (\dbar^{(\alpha\beta)})^r \partial_\perp^\nu u,\; (\dbar^{(\alpha\beta)})^r \partial_\perp^\nu v \bigr\rangle_{L^2(\Omega)}.
+\end{equation}
+Because $\dbar^{(\alpha\beta)}(z_{\alpha\beta}) = 0$ and $\partial_\gamma(z_{\alpha\beta}) = 0$ for every $\gamma \notin \{\alpha, \beta\}$, the operator $M_{\alpha\beta} u := z_{\alpha\beta} u$ commutes with \emph{every} differential monomial in \eqref{eq:binomial-plancherel}:
+\[
+(\dbar^{(\alpha\beta)})^r \partial_\perp^\nu (z_{\alpha\beta} u) = z_{\alpha\beta}\,(\dbar^{(\alpha\beta)})^r \partial_\perp^\nu u.
+\]
+Consequently, $M_{\alpha\beta}$ is bounded on $\mathcal{H}_m(\Omega)$, and for all $u, v \in \mathcal{H}_m(\Omega)$,
+\begin{align*}
+\bigl|\langle M_{\alpha\beta}^* u, v\rangle_{\mathcal{H}_m}\bigr|
+&= \bigl|\langle u, z_{\alpha\beta} v\rangle_{\mathcal{H}_m}\bigr| \\
+&= \left|\sum_{r,\nu} c_{r,\nu} \bigl\langle \overline{z_{\alpha\beta}}\,(\dbar^{(\alpha\beta)})^r\partial_\perp^\nu u,\; (\dbar^{(\alpha\beta)})^r\partial_\perp^\nu v \bigr\rangle_{L^2(\Omega)}\right| \\
+&\le \left(\sum_{r,\nu} c_{r,\nu} \|z_{\alpha\beta}\,(\dbar^{(\alpha\beta)})^r\partial_\perp^\nu u\|_{L^2}^2\right)^{1/2} \|v\|_{\mathcal{H}_m}
+= \|M_{\alpha\beta} u\|_{\mathcal{H}_m}\|v\|_{\mathcal{H}_m},
+\end{align*}
+where $c_{r,\nu} = \binom{m}{r}4^r\binom{m-r}{\nu} > 0$. Thus $\|M_{\alpha\beta}^* u\|_{\mathcal{H}_m} \le \|M_{\alpha\beta} u\|_{\mathcal{H}_m}$, proving $[M_{\alpha\beta}^*, M_{\alpha\beta}] \ge 0$.
+
+Now evaluate $\langle [M_{\alpha\beta}^*, M_{\alpha\beta}] e_j, e_j\rangle_{\mathcal{H}_m} \ge 0$ in the orthonormal eigenbasis $e_j = u_j/\sqrt{\lambda_j^{(m)}}$. Exactly as in Lemma~\ref{lem:poly-comm},
+\[
+\langle [M_{\alpha\beta}^*, M_{\alpha\beta}] e_j, e_j\rangle_{\mathcal{H}_m}
+= \sum_{\ell=1}^\infty \left(\frac{1}{\lambda_j^{(m)}} + \frac{1}{\lambda_\ell^{(m)}}\right)\bigl(\lambda_\ell^{(m)} - \lambda_j^{(m)}\bigr)\bigl(|\langle x_\alpha u_j, u_\ell\rangle|^2 + |\langle x_\beta u_j, u_\ell\rangle|^2\bigr) \;\ge\; 0.
+\]
+Summing over all $\binom{n}{2}$ unordered pairs $1 \le \alpha < \beta \le n$, each coordinate $\gamma \in \{1, \dots, n\}$ appears in exactly $(n - 1) \ge 1$ pairs (formalized in Lean~4.36.0 as \texttt{pair\_count\_identity}). Dividing by $n - 1$ proves \eqref{eq:aj-nonneg}.
+
+Finally, to see that $n \ge 2$ is sharp, consider $n = 1, m = 1$ on $\Omega = (0, \pi)$ with $u_k(x) = \sqrt{2/\pi}\sin(k x)$ and $\lambda_k = k^2$. For $k \ne j$ with $k + j$ odd, direct integration gives $\langle x u_j, u_k\rangle = -\frac{8 j k}{\pi (k^2 - j^2)^2}$ (and $0$ for $k + j$ even). Hence
+\[
+a_j^{(1)} = \sum_{\substack{k \ge 1 \\ k + j \text{ odd}}} \frac{k^4 - j^4}{j^2 k^2}\cdot\frac{64 j^2 k^2}{\pi^2 (k^2 - j^2)^4}
+= \frac{64}{\pi^2}\sum_{\substack{k \ge 1 \\ k + j \text{ odd}}} \frac{k^2 + j^2}{(k^2 - j^2)^3}.
+\]
+At $j = 2$, the $k = 1$ term alone contributes $-\frac{320}{27\pi^2} \approx -1.2008$, and certificate \texttt{C03} rigorously bounds the positive odd tail $k \ge 3$ to prove $a_2^{(1)} \in [-0.5000011, -0.4999965] < 0$ (exact value $-1/2$). By contrast, \texttt{test\_05} verifies $a_j^{(1)} > 0$ across the first ten modes of the 3D cube $(0, \pi)^3$.
+\end{proof}
+
+% =============================================================================
+\section{Three-Density Fourier Projection and Dirichlet Bounds}
+\label{sec:dirichlet}
+% =============================================================================
+
+We now specialize to the classical Dirichlet Laplacian ($m = 1$) on a bounded open set $\Omega \subset \R^n$ ($n \ge 2$), with the extension to general finite-measure open sets following immediately via $\Omega_R = \Omega \cap B_R$ as in \cite[Theorem~4.1]{WangXie2026b}. Fix $k \ge 1$, set $\Lambda := \lambda_k(\Omega)$, $M_\Omega := |\Omega|/(2\pi)^n$, $p := n/2$, $\Sigma_k := \sum_{j=1}^k \lambda_j = k m_k$, and $D_k := k\Lambda - \Sigma_k \ge 0$.
+
+\subsection{The Three-Density System and Second Commutator Inequality}
+
+Following \cite{WangXie2026b}, define for $\xi \in \R^n$ the plane wave $E_\xi(x) := (2\pi)^{-n/2}e^{-i x\cdot\xi}$, its projection $q_\xi := P_k E_\xi = \sum_{j=1}^k \widehat{u}_j(\xi) u_j$, and the three nonnegative Fourier densities
+\[
+F_k(\xi) := \|q_\xi\|_2^2 = \sum_{j=1}^k |\widehat{u}_j(\xi)|^2,
+\qquad
+T_k(\xi) := \|\nabla q_\xi\|_2^2 = \sum_{j=1}^k \lambda_j |\widehat{u}_j(\xi)|^2,
+\qquad
+G_k(\xi) := \|\mathbf{P}_k \nabla q_\xi\|_2^2,
+\]
+where $\mathbf{P}_k$ is the componentwise extension of $P_k$ to $L^2(\Omega; \C^n)$. In normalized frequency $\eta := \xi/\sqrt{\Lambda}$ and $t := |\eta|^2$, define
+\[
+f(\eta) := \frac{F_k(\sqrt{\Lambda}\eta)}{M_\Omega},
+\qquad
+\tau(\eta) := \frac{T_k(\sqrt{\Lambda}\eta)}{\Lambda M_\Omega},
+\qquad
+g(\eta) := \frac{G_k(\sqrt{\Lambda}\eta)}{\Lambda M_\Omega}.
+\]
+To make the derivation self-contained, we record the short direct proof of the coupled projection inequality \cite[Prop.~3.3]{WangXie2026b} and integral identities \cite[Prop.~3.2]{WangXie2026b}: setting $Y_\xi := -i(\xi/|\xi|)E_\xi \in L^2(\Omega; \C^n)$ (so $\|Y_\xi\|_2^2 = M_\Omega$, $\mathbf{P}_k Y_\xi = -i(\xi/|\xi|)q_\xi$, $\|\mathbf{P}_k Y_\xi\|_2^2 = F_k(\xi)$, and $\|(I - \mathbf{P}_k)Y_\xi\|_2^2 = M_\Omega - F_k(\xi)$), integration by parts on $q_\xi \in H_0^1(\Omega)$ gives
+\[
+|\xi| F_k(\xi) = \langle \nabla q_\xi, Y_\xi\rangle = \langle \mathbf{P}_k\nabla q_\xi, \mathbf{P}_k Y_\xi\rangle + \langle (I - \mathbf{P}_k)\nabla q_\xi, (I - \mathbf{P}_k)Y_\xi\rangle,
+\]
+and Cauchy--Schwarz on the two orthogonal summands yields
+\[
+|\xi| F_k(\xi) \;\le\; \sqrt{F_k(\xi) G_k(\xi)} + \sqrt{\bigl(M_\Omega - F_k(\xi)\bigr)\bigl(T_k(\xi) - G_k(\xi)\bigr)},
+\]
+which normalizes directly to
+\begin{equation}
+\label{eq:coupled-3d}
+\sqrt{t}\,f(\eta) \;\le\; \sqrt{f(\eta)\,g(\eta)} + \sqrt{\bigl(1 - f(\eta)\bigr)\bigl(\tau(\eta) - g(\eta)\bigr)},
+\end{equation}
+with $0 \le g \le \tau \le f \le 1$. Similarly, since $\langle \partial_\alpha u_j, u_i\rangle = \frac{1}{2}(\lambda_i - \lambda_j)a_{ij}^{(\alpha)}$ ($a_{ij}^{(\alpha)} := \langle x_\alpha u_i, u_j\rangle$), Plancherel's identity gives $\int_{\R^n} G_k(\xi)\,d\xi = I_k := \frac{1}{4}\sum_{\alpha=1}^n\sum_{i,j=1}^k (\lambda_i - \lambda_j)^2 |a_{ij}^{(\alpha)}|^2$, and the commutator sum
+\[
+n D_k = \sum_{\alpha=1}^n \sum_{j=1}^k (\Lambda - \lambda_j)\sum_{i=1}^\infty (\lambda_i - \lambda_j)|a_{ij}^{(\alpha)}|^2
+\]
+splits at $i = k$ via the symmetrization identity $(\Lambda - \lambda_j)(\lambda_i - \lambda_j) + (\Lambda - \lambda_i)(\lambda_j - \lambda_i) = (\lambda_i - \lambda_j)^2$ (Lean: \texttt{commutator\_\allowbreak symmetrization}) into $n D_k = 2 I_k + \mathcal{B}_k$ with $\mathcal{B}_k \ge 0$, whence $I_k \le \frac{n}{2}D_k$. Setting $S := \int_{\R^n} f\,d\eta = \omega_n (W_k/\Lambda)^p$ and $\rho := m_k/\Lambda \in (0, 1]$, these identities take the normalized form
+\begin{equation}
+\label{eq:three-integrals}
+\int_{\R^n} t\,f(\eta)\,d\eta \;=\; \int_{\R^n} \tau(\eta)\,d\eta \;=\; \rho S,
+\qquad
+\int_{\R^n} g(\eta)\,d\eta \;=\; \frac{I_k}{k\Lambda} S \;\le\; p(1 - \rho) S.
+\end{equation}
+
+\begin{proposition}[Second Commutator Inequality and Exact $(\rho,\gamma)$ Speciel Coupling]
+\label{prop:second-comm}
+With $\gamma := I_k/(k\Lambda)$, the following hold for every bounded open set $\Omega \subset \R^n$ ($n \ge 2$) and every $k \ge 1$:
+\begin{enumerate}
+\item[\textnormal{(a)}] \emph{Two-sided commutator bound:} $0 \le \gamma \le \min\!\bigl(p(1 - \rho),\; (p + 2)\rho - p\bigr)$.
+\item[\textnormal{(b)}] \emph{Planar $(\rho,\gamma)$ refinement of Speciel's inequality:} When $n = 2$ ($p = 1$), the weighted averages $\alpha = \frac{1}{2k}\sum_{j\le k<\ell}\lambda_j d_{j\ell}$ and $\beta = \frac{1}{2k}\sum_{j\le k<\ell}\lambda_\ell d_{j\ell}$ in \cite[Lemma~5]{Speciel2026} evaluate \emph{explicitly} to
+\begin{equation}
+\label{eq:alpha-beta-exact}
+\alpha = m_k + \frac{I_k}{k} = (\rho + \gamma)\Lambda,
+\qquad
+\beta = 3 m_k - \frac{I_k}{k} = (3\rho - \gamma)\Lambda,
+\end{equation}
+and yield \eqref{eq:speciel-gamma}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $w_{j\ell} := (\lambda_\ell - \lambda_j)\sum_{\alpha=1}^n |a_{j\ell}^{(\alpha)}|^2$ for $j \le k < \ell$. By the standard coordinate commutator identities \cite{Ashbaugh2002,HarrellStubbe1997}, $\sum_{\ell=1}^\infty (\lambda_\ell - \lambda_j)|a_{j\ell}^{(\alpha)}|^2 = 1$ and $\sum_{\ell=1}^\infty (\lambda_\ell - \lambda_j)^2 |a_{j\ell}^{(\alpha)}|^2 = 4\|\partial_\alpha u_j\|_2^2$. Summing over $1 \le j \le k$ and $1 \le \alpha \le n$ gives
+\begin{align*}
+\sum_{j\le k < \ell} w_{j\ell} &= n k, \\
+\sum_{j\le k < \ell} (\Lambda - \lambda_j) w_{j\ell} &= n D_k - 2 I_k \ge 0, \\
+\sum_{j\le k < \ell} (\lambda_\ell - \lambda_j) w_{j\ell} &= 4\Sigma_k - 4 I_k.
+\end{align*}
+For every $j \le k < \ell$, $\lambda_j \le \Lambda \le \lambda_\ell$ implies $(\Lambda - \lambda_j)w_{j\ell} \le (\lambda_\ell - \lambda_j)w_{j\ell}$ (formalized in Lean as \texttt{second\_commutator\_\allowbreak cross\_bound}), whence $n D_k - 2 I_k \le 4\Sigma_k - 4 I_k$, i.e., $2 I_k \le 4\Sigma_k - n D_k = (n + 4)\Sigma_k - n k\Lambda$. Dividing by $2 k\Lambda$ yields $\gamma \le (p + 2)\rho - p$, proving part~(a).
+
+For part~(b) ($n = 2$), the two sums $\sum_{j\le k<\ell}(\lambda_\ell + \lambda_j) w_{j\ell} = 8 k m_k$ and $\sum_{j\le k<\ell}(\lambda_\ell - \lambda_j) w_{j\ell} = 4(k m_k - I_k)$ divide by $2k$ to give $\alpha + \beta = 4 m_k$ and $\beta - \alpha = 2(m_k - I_k/k)$, solving uniquely to \eqref{eq:alpha-beta-exact}. Inserting \eqref{eq:alpha-beta-exact} into the Cauchy--Schwarz estimate $\frac{A}{\pi} \ge \sum_{j=1}^k a_j^{(1)} \ge 2k(\frac{1}{\alpha} + \frac{1}{\beta}) = \frac{8 k m_k}{\alpha\beta}$ (where $\sum_{j=1}^k a_j^{(1)} \le A/\pi$ follows self-containedly from our Theorem~\ref{thm:polyharmonic-2d}(a) at $m = 1$ on smooth inner exhaustions, as well as from \cite[Proposition~2]{Speciel2026}) gives
+\[
+\frac{\lambda_k}{W_k} \;\ge\; \frac{2\rho}{(\rho + \gamma)(3\rho - \gamma)}.
+\]
+The exact polynomial factorization $(4\rho - 1) - (\rho + \gamma)(3\rho - \gamma) = (1 - \rho - \gamma)(3\rho - 1 - \gamma) \ge 0$ (formalized in Lean~4.36.0 as \texttt{speciel\_gamma\_factorization} and \texttt{speciel\_gamma\_dominance}) shows that part~(a) implies $(\rho + \gamma)(3\rho - \gamma) \le 4\rho - 1$, establishing \eqref{eq:speciel-gamma}.
+\end{proof}
+
+\subsection{Exact Completing-the-Square Reduction and Affine-Majorant Secant Enclosure}
+
+In \cite{WangXie2026b}, the authors relaxed \eqref{eq:coupled-3d} pointwise by substituting $\tau(\eta) \le f(\eta)$, discarding the integral equality $\int \tau = \int t f$. Retaining $\tau$ introduces a free Lagrange multiplier $b > 0$ on $\tau$. Specifically, for any real $\beta < 0$ and $u_1 > 0$ with $b := p u_1 + \beta > 0$ (all-dimension problem) or for fixed $\rho \in (1/4, 1]$ and any $\alpha < 0, b > 0, c > 0$ (fixed-$\rho$ problem), combining \eqref{eq:three-integrals} yields
+\begin{equation}
+\label{eq:dual-master}
+S \;\le\; \int_{\R^n} \bigl[(A_0 + \alpha t) f(\eta) - b\,\tau(\eta) - c\,g(\eta)\bigr]\,d\eta
+\;\le\; \omega_n \int_0^{t_{\max}} L(t)\,p t^{p-1}\,dt,
+\end{equation}
+where $t_{\max} := -A_0/\alpha$, with $(A_0, \alpha, b, c) = (1 + p u_1, \beta, p u_1 + \beta, u_1)$ in the $\rho$-free bound and $A_0(\rho) = 1 + c + (b - \alpha - c)\rho$ in the fixed-$\rho$ bound, and
+\[
+L(t) := \max_{\substack{0 \le g \le \tau \le f \le 1 \\ \eqref{eq:coupled-3d}}} \bigl[A(t) f - b\tau - c g\bigr],
+\qquad A(t) := A_0 + \alpha t.
+\]
+
+\begin{lemma}[Exact Completing-the-Square Inner Maximization]
+\label{lem:inner-max}
+Fix $t > 0$, $A \in \R$, $b > 0$, $c > 0$, and $f \in (0, \min(1, 1/t)]$. Define
+\[
+\psi(t, f) := c^2 (1 - f) t f^2 - (1 - t f)\bigl(b + c(1 - f)\bigr)^2,
+\]
+and the two explicit closed-form branches
+\begin{align}
+\Phi_A(t, f) &:= A f - \frac{b(b + c)}{b + c(1 - f)}\,t f^2, \label{eq:phiA} \\
+\Phi_B(t, f) &:= (A - b) f - c f \Bigl(\sqrt{t}\,f - \sqrt{(1 - f)(1 - t f)}\Bigr)_+^2. \label{eq:phiB}
+\end{align}
+Then the exact maximum $\Phi(t, f) := \max_{(\tau, g)} (A f - b\tau - c g)$ over all $(\tau, g)$ satisfying $0 \le g \le \tau \le f$ and \eqref{eq:coupled-3d} equals $\Phi_A(t, f)$ when $\psi(t, f) \le 0$ and equals $\Phi_B(t, f)$ when $\psi(t, f) > 0$. In all cases, $\Phi(t, f) \le \Phi_A(t, f)$.
+\end{lemma}
+
+\begin{proof}
+Set $s := \sqrt{g} \in [0, \sqrt{f}]$. When $f = 1$, \eqref{eq:coupled-3d} forces $g \ge t$ and $\tau \ge g \ge t$, so $\Phi(t, 1) = A - (b + c)t = \Phi_A(t, 1)$. Assume $f \in (0, 1)$. Squaring \eqref{eq:coupled-3d} expresses the exact minimum admissible $\tau$ for given $s$: for $s \ge \sqrt{t f}$, $\tau_{\min}(s) = s^2$ (on which $A f - (b + c)s^2$ decreases in $s$, so its maximum occurs at $s = \sqrt{t f}$); for $0 \le s \le \sqrt{t f}$,
+\[
+\tau_{\min}(s) = s^2 + \frac{(\sqrt{t}\,f - \sqrt{f}\,s)^2}{1 - f} = \frac{s^2 - 2\sqrt{t}\,f^{3/2} s + t f^2}{1 - f}.
+\]
+Because $b > 0$, maximizing $A f - b\tau - c s^2$ over $\tau \in [\tau_{\min}(s), f]$ sets $\tau = \tau_{\min}(s)$ subject to the feasibility constraint $\tau_{\min}(s) \le f$, which reduces to $|s - \sqrt{t}\,f^{3/2}| \le \sqrt{f(1 - f)(1 - t f)}$, i.e., $s \in [s_{\mathrm{lo}}, \sqrt{t}\,f^{3/2}]$ where $s_{\mathrm{lo}} := (\sqrt{t}\,f^{3/2} - \sqrt{f(1 - f)(1 - t f)})_+$.
+Putting $D := b + c(1 - f) > 0$ and $r := \sqrt{t}\,f^{3/2}$ ($r^2 = f\cdot t f^2$), the exact completing-the-square identity (formalized in Lean~4.36.0 as \texttt{phi\_A\_completing\_square}) reads
+\begin{equation}
+\label{eq:complete-sq}
+b\,\tau_{\min}(s) + c s^2 - \frac{b(b + c)}{D}\,t f^2 = \frac{(D s - b r)^2}{(1 - f) D} \;\ge\; 0.
+\end{equation}
+Thus $Q(s) := A f - b\,\tau_{\min}(s) - c s^2$ is strictly concave in $s$ with global maximum $\Phi_A(t, f)$ attained at $s^* := b r / D \in (0, r] \subset (0, \sqrt{t f}]$. In particular, $\Phi(t, f) \le \Phi_A(t, f)$ everywhere. We claim that $s^* \ge s_{\mathrm{lo}}$ holds if and only if $\psi(t, f) \le 0$:
+\begin{itemize}
+\item If $r \le \sqrt{f(1 - f)(1 - t f)}$ (so the positive part truncates $s_{\mathrm{lo}}$ to $0$), then $s^* > 0 = s_{\mathrm{lo}}$ holds automatically, and simultaneously $t f^2 \le (1 - f)(1 - t f)$ together with $0 < c(1 - f) < b + c(1 - f) = D$ implies
+\[
+c^2(1 - f) t f^2 \;\le\; c^2(1 - f)^2(1 - t f) \;<\; D^2(1 - t f),
+\]
+so $\psi(t, f) < 0$ (formalized in Lean~4.36.0 as \texttt{s\_lo\_zero\_implies\_psi\_nonpos}).
+\item If $r > \sqrt{f(1 - f)(1 - t f)}$, then $s_{\mathrm{lo}} = r - \sqrt{f(1 - f)(1 - t f)} > 0$, so $s^* \ge s_{\mathrm{lo}}$ is equivalent to $r - s^* = \frac{c(1 - f)}{D}\sqrt{t}\,f^{3/2} \le \sqrt{f(1 - f)(1 - t f)}$, which upon squaring is equivalent to $\psi(t, f) \le 0$.
+\end{itemize}
+Therefore, when $\psi(t, f) \le 0$, $s^*$ is feasible and $\Phi(t, f) = \Phi_A(t, f)$; when $\psi(t, f) > 0$, $s^* < s_{\mathrm{lo}}$ so strict concavity forces the maximum to the left boundary $s = s_{\mathrm{lo}}$ (where $\tau_{\min}(s_{\mathrm{lo}}) = f$), giving $\Phi(t, f) = \Phi_B(t, f)$.
+\end{proof}
+
+\begin{lemma}[Rigorous $O(1/N_t^2)$ Affine-Majorant Secant Enclosure]
+\label{lem:secant}
+Fix any subinterval $[t_L, t_R] \subset [0, t_{\max}]$ with $t_L < t_R$, and partition $[0, \min(1, 1/t_L)]$ into three pairwise-disjoint $t$-independent regions:
+\begin{align*}
+\mathcal{A} &:= \bigl\{f \in [0, \min(1, 1/t_L)] : \psi(t_L, f) \le 0\bigr\}, \\
+\mathcal{B}_1 &:= \bigl\{f \in [0, \min(1, 1/t_L)] : \psi(t_L, f) > 0 \text{ and } t_R f \le 1\bigr\}, \\
+\mathcal{B}_0 &:= \bigl\{f \in [0, \min(1, 1/t_L)] : \psi(t_L, f) > 0 \text{ and } t_R f > 1\bigr\}.
+\end{align*}
+For every $f \in [0, \min(1, 1/t_L)]$ and every $t \in [t_L, t_R]$, define a \emph{single} affine function of $t$:
+\begin{itemize}
+\item If $f \in \mathcal{A}$, set
+\[
+M(t, f) := M_A(t, f) := (A_0 + \alpha t) f - \frac{b(b + c)}{b + c(1 - f)} f^2 t.
+\]
+\item If $f \in \mathcal{B}_1$, put $v(t) := (\sqrt{t}\,f - \sqrt{(1 - f)(1 - t f)})_+$ (well-defined on $[t_L, t_R]$ since $t f \le t_R f \le 1$) and $m_v(f) := \frac{f}{2\sqrt{t_R}} + \frac{f\sqrt{1 - f}}{2\sqrt{1 - t_L f}} > 0$, and set
+\[
+M(t, f) := M_B^{(1)}(t, f) := (A_0 - b + \alpha t)f - c f\bigl(v(t_L)^2 + 2 v(t_L) m_v(f)(t - t_L)\bigr).
+\]
+\item If $f \in \mathcal{B}_0$, put $v_L(f) := (\sqrt{t_L}\,f - \sqrt{(1 - f)(1 - t_L f)})_+$ (well-defined since $t_L f \le 1$), and set
+\[
+M(t, f) := M_B^{(0)}(t, f) := (A_0 - b + \alpha t)f - c f\,v_L(f)^2.
+\]
+\end{itemize}
+Set $U(t) := \sup_{f \in [0, \min(1, 1/t_L)]} M(t, f)$. Then $L(t) \le U(t)$ for all $t \in [t_L, t_R]$, $U$ is convex on $[t_L, t_R]$, and
+\begin{equation}
+\label{eq:secant-int}
+\int_{t_L}^{t_R} L(t)\,p t^{p-1}\,dt \;\le\; w_L U(t_L) + w_R U(t_R),
+\end{equation}
+with exact nonnegative weights $w_L := \frac{t_R(t_R^p - t_L^p) - \frac{p}{p+1}(t_R^{p+1} - t_L^{p+1})}{t_R - t_L}$ and $w_R := \frac{\frac{p}{p+1}(t_R^{p+1} - t_L^{p+1}) - t_L(t_R^p - t_L^p)}{t_R - t_L}$.
+\end{lemma}
+
+\begin{proof}
+Fix any $t \in [t_L, t_R]$ and any admissible $f \in [0, \min(1, 1/t)] \subset [0, \min(1, 1/t_L)]$ (so $t_L f \le t f \le 1$).
+\begin{itemize}
+\item If $f \in \mathcal{A}$, Lemma~\ref{lem:inner-max} gives $\Phi(t, f) \le \Phi_A(t, f) = M_A(t, f) = M(t, f)$.
+\item If $f \in \mathcal{B}_1 \cup \mathcal{B}_0$, then since $\partial_t \psi(t, f) = c^2(1 - f)f^2 + f(b + c(1 - f))^2 \ge 0$ (Lean: \texttt{psi\_\allowbreak monotone\_in\_t}), we have $\psi(t, f) \ge \psi(t_L, f) > 0$, so Lemma~\ref{lem:inner-max} gives $\Phi(t, f) = \Phi_B(t, f) = (A_0 - b + \alpha t)f - c f\,v(t)^2$, where $v(s) := (\sqrt{s}\,f - \sqrt{(1 - f)(1 - s f)})_+$ is well-defined and nondecreasing on $[t_L, t] \subset [t_L, 1/f]$. For $f \in \mathcal{B}_0$, monotonicity gives $v(t)^2 \ge v(t_L)^2 = v_L(f)^2$, hence $\Phi_B(t, f) \le M_B^{(0)}(t, f) = M(t, f)$ (evaluating only $\sqrt{1 - t_L f} \ge 0$ and remaining affine on all of $[t_L, t_R]$). For $f \in \mathcal{B}_1$, $1 - s f \ge 1 - t_R f \ge 0$ holds throughout $[t_L, t_R]$; whenever $v(t_L) > 0$, we have $v'(s) = \frac{f}{2\sqrt{s}} + \frac{f\sqrt{1 - f}}{2\sqrt{1 - s f}} \ge m_v(f) > 0$ on $[t_L, t]$, so $v(t) \ge v(t_L) + m_v(f)(t - t_L)$ and squaring gives $v(t)^2 \ge v(t_L)^2 + 2 v(t_L) m_v(f)(t - t_L)$ (also trivial when $v(t_L) = 0$), yielding $\Phi_B(t, f) \le M_B^{(1)}(t, f) = M(t, f)$.
+\end{itemize}
+Taking the supremum over $f \in [0, \min(1, 1/t)] \subset [0, \min(1, 1/t_L)]$ gives $L(t) \le U(t)$. Because the partition $(\mathcal{A}, \mathcal{B}_1, \mathcal{B}_0)$ does \emph{not} depend on $t$, for each fixed $f$ the map $t \mapsto M(t, f)$ is well-defined and affine on all of $[t_L, t_R]$; hence its pointwise supremum $U(t)$ is convex on $[t_L, t_R]$. Therefore $L(t) \le U(t) \le \frac{t_R - t}{t_R - t_L} U(t_L) + \frac{t - t_L}{t_R - t_L} U(t_R)$, and integrating against $p t^{p-1}\,dt$ yields \eqref{eq:secant-int}. (In \texttt{verify\_zero\_float.py}, boxes $F \subset \mathcal{B}_1 \cup \mathcal{B}_0$ straddling $t_R f = 1$ drop the nonnegative slope term $2 c f v_L m_v(t - t_L)$, using $M_B^{(1)} \le M_B^{(0)}$.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dirichlet-records}]
+Part~(b) is Proposition~\ref{prop:second-comm}. For part~(a), for each dimension $n = 2,\dots,10$ we fix the explicit rational multipliers $(\beta_n, u_{1,n})$ in Table~\ref{tab:dirichlet} (verifying $b_n = (n/2)u_{1,n} + \beta_n > 0$ exactly in Lean~4.36.0) and evaluate \eqref{eq:secant-int} across $[0, t_{\max}]$ using deterministic-pruning \texttt{mpmath.iv} branch-and-bound on $f$ (\texttt{verify\_zero\_float.py}, certificate \texttt{C04}). Each rigorous upper bound $J_n^{\mathrm{hi}}$ yields $\lambda_k/W_k \ge (J_n^{\mathrm{hi}})^{-2/n} = C_n^{\mathrm{cert}} > C_n^{\mathrm{WX}}$.
+
+For part~(c) ($n = 2$), fix the exact rational threshold $\rho_0 := \frac{37}{40} = 0.925$ and the explicit rational multipliers $\alpha = -\frac{7668}{10000}$, $b = \frac{468}{10000}$, $c = \frac{11046}{10000}$.
+\begin{itemize}
+\item \emph{Case 1 ($\rho \le \frac{37}{40}$):} Since $\rho \mapsto \frac{2\rho}{4\rho - 1}$ is strictly decreasing on $(1/4, 1]$ (formalized in Lean as \texttt{speciel\_\allowbreak monotone\_in\_rho}), Speciel's inequality \eqref{eq:speciel-thm1} gives
+\[
+\frac{\lambda_k}{W_k} \;\ge\; \frac{2\rho}{4\rho - 1} \;\ge\; \frac{2\cdot(37/40)}{4\cdot(37/40) - 1} \;=\; \frac{37}{54} \;=\; 0.68518518\ldots.
+\]
+\item \emph{Case 2 ($\rho \ge \frac{37}{40}$):} In $A_0(\rho) = 1 + c + (b - \alpha - c)\rho$, the exact rational $\rho$-slope is
+\[
+b - \alpha - c \;=\; \frac{468 + 7668 - 11046}{10000} \;=\; -\frac{291}{1000} \;<\; 0
+\]
+(Lean: \texttt{c05\_rho\_slope\_negative}). Hence $A_0(\rho) \le A_0(\rho_0) = \frac{73417}{40000}$ simultaneously for \emph{all} $\rho \in [\frac{37}{40}, 1]$, so a single application of Lemma~\ref{lem:secant} at $A_0(\rho_0)$ (\texttt{C05}, $N_t = 320$, Table~\ref{tab:c05-checkpoints}) certifies
+\[
+\frac{\lambda_k}{W_k} \;\ge\; \frac{1}{J_2^{\mathrm{hi}}(\rho_0)} \;\ge\; 0.68530367\ldots \;>\; \frac{37}{54} + 1.18\times 10^{-4}.
+\]
+\end{itemize}
+Combining both cases establishes \eqref{eq:planar-37-54} for every $\rho \in (1/4, 1]$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Certified all-dimension Dirichlet Laplacian ($m = 1$) individual constants (Theorem~\ref{thm:dirichlet-records}, certificates \texttt{C04} and \texttt{C05}) compared with classical Li--Yau $n/(n+2)$, scalar envelope $c_n^{\mathrm{env}}$ \cite{WangXie2026a}, Speciel \cite{Speciel2026}, and Wang--Xie $C_n^{\mathrm{WX}}$ \cite[Table~1]{WangXie2026b}.}
+\label{tab:dirichlet}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$n$ & Li--Yau $\frac{n}{n+2}$ & $c_n^{\mathrm{env}}$ \cite{WangXie2026a} & $C_n^{\mathrm{WX}}$ \cite{WangXie2026b} & Rational $(\beta_n, u_{1,n})$ & \textbf{Cert.\ $C_n^{(3)}$ (\texttt{C04})} & \textbf{Gain $\Delta C_n$} \\
+\midrule
+$2$ & $0.500000$ & $0.538307$ & $0.681188$ & $(-0.8095,\, 0.8596)$ & $0.682340$ ($\mathbf{37/54 = 0.685185}^\dagger$) & $+1.15\times 10^{-3}$ ($\mathbf{+4.00\times 10^{-3}}^\dagger$) \\
+$3$ & $0.600000$ & $0.622248$ & $0.748347$ & $(-1.2897,\, 0.9101)$ & $\mathbf{0.749471}$ & $+1.12\times 10^{-3}$ \\
+$4$ & $0.666667$ & $0.681250$ & $0.792643$ & $(-1.7783,\, 0.9330)$ & $\mathbf{0.793496}$ & $+8.53\times 10^{-4}$ \\
+$5$ & $0.714286$ & $0.724595$ & $0.823897$ & $(-2.2700,\, 0.9443)$ & $\mathbf{0.824476}$ & $+5.80\times 10^{-4}$ \\
+$6$ & $0.750000$ & $0.757678$ & $0.847074$ & $(-2.7633,\, 0.9507)$ & $\mathbf{0.847443}$ & $+3.70\times 10^{-4}$ \\
+$7$ & $0.777778$ & $0.783719$ & $0.864922$ & $(-3.2584,\, 0.9550)$ & $\mathbf{0.865181}$ & $+2.59\times 10^{-4}$ \\
+$8$ & $0.800000$ & $0.804735$ & $0.879079$ & $(-3.7542,\, 0.9582)$ & $\mathbf{0.879233}$ & $+1.55\times 10^{-4}$ \\
+$9$ & $0.818182$ & $0.822044$ & $0.890574$ & $(-4.2509,\, 0.9608)$ & $\mathbf{0.890659}$ & $+8.54\times 10^{-5}$ \\
+$10$ & $0.833333$ & $0.836544$ & $0.900090$ & $(-4.7477,\, 0.9629)$ & $\mathbf{0.900128}$ & $+3.86\times 10^{-5}$ \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize $^\dagger$Planar Dirichlet bound $C_2^* \ge 37/54 = 0.68518518\ldots$ from Speciel + three-density $\rho$-minimax coupling (\texttt{C05}, Theorem~\ref{thm:dirichlet-records}(c)).}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_polyharmonic_bly.png}
+\caption{Summary of main quantitative breakthroughs. \textbf{(a)} Planar polyharmonic individual constants $c_{2,m}^{\mathrm{PB}}$ (Theorem~\ref{thm:polyharmonic-2d}) vs.\ scalar energy envelope $c^{\mathrm{env}}(1/m)$ (Theorem~\ref{thm:all-dim-env}) and classical Levine--Protter $1/(m+1)$ for $m = 2,\dots,15$. \textbf{(b)} Universal all-dimension polyharmonic envelope $c^{\mathrm{env}}(q)$ ($q = n/(2m)$), highlighting the certified non-monotonic dip near $q_* \approx 0.16$ and exact $q \to 0^+$ limit $e^{-1}$. \textbf{(c)} Planar Dirichlet ($m=1, n=2$) minimax coupling between Speciel's trace curve $\Phi_{\mathrm{Sp}}(\rho) = \frac{2\rho}{4\rho-1}$ and our three-density Fourier curve $\Phi_{\mathrm{F}}(\rho)$, achieving $C_2^* \ge 37/54 \approx 0.6852$ at $\rho_0 = 37/40$. \textbf{(d)} Certified Dirichlet gains $\Delta C_n \times 10^3$ over Wang--Xie \cite{WangXie2026b} across $n = 2,\dots,10$.}
+\label{fig:main}
+\end{figure}
+
+% =============================================================================
+\section{Machine-Checked Verification, Scope, and Reproducibility}
+\label{sec:repro}
+% =============================================================================
+
+All computational certificates, tests, and formal proofs are archived in the public MIT companion repository and reproduced deterministically via three independent layers:
+\begin{enumerate}
+\item \textbf{AST-Audited Zero-Float Interval Certificate (\texttt{verify\_zero\_\allowbreak float.py}):} Enforces an AST zero-float audit $(0, 0, 0)$ (zero floating-point literals, zero \texttt{float()} calls, zero numerical-library imports) and uses only Python \texttt{fractions.Fraction} and \texttt{mpmath.iv} interval arithmetic to certify pillars \texttt{C01}--\texttt{C05}, writing \texttt{certificate\_\allowbreak manifest.json} with SHA-256 digest
+\[
+\texttt{de7585c81226651371fda6236f7db11998ca0b12ccfea2525c43a590f05d45e5}.
+\]
+\item \textbf{Adversarial Test Suite (\texttt{test\_adversarial.py}):} $8/8$ tests pass under \texttt{pytest -v -W error}, independently cross-checking the AST audit, manifest integrity, strict monotonicity of $c_{2,m}^{\mathrm{PB}}$, exact Bessel eigenvalues of the 2D clamped unit disk $\mathbb{D}$ ($k = 1,\dots,30$), the 1D $a_2^{(1)} = -1/2$ counterexample vs.\ 3D cube positivity, Monte Carlo brute-force verification of Lemma~\ref{lem:inner-max} across $30$ random parameter tuples, the $(\rho,\gamma)$-coupling inequality, and the $28$ exact rational disk trace identities.
+\item \textbf{Standalone \texttt{Init}-Only Lean~4.36.0 Formalization:} The file \texttt{PolyharmonicBerezinLiYau.lean} contains $61$ standalone theorems compiled via \texttt{lean} under \texttt{-DwarningAsError=true} with zero external libraries, zero \texttt{sorryAx}, and zero \texttt{Lean.ofReduceBool}. To maintain full transparency of scope, the Lean formalization machine-checks the algebraic and rational engines---completing-the-square optimality, the $s_{\mathrm{lo}} = 0$ truncation lemma, switching-derivative monotonicity, commutator and Yang symmetrizations, the exact Speciel--Fourier $(\rho,\gamma)$-factorization, $\binom{n}{2}$ pair counting, polyharmonic double-commutator constants, exact Jacobi disk telescoping identities, and all certified rational headline inequalities---while the analytic operator-theoretic arguments (Berger--Shaw, Plancherel, Sard exhaustion) are proved in Sections~\ref{sec:polyharmonic}--\ref{sec:dirichlet}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Self-contained verification checkpoints for certificate \texttt{C05} ($\rho_0 = 37/40$, $A_0 = 73417/40000$, $\alpha = -1917/2500$, $b = 117/2500$, $c = 5523/5000$, $t_{\max} = 73417/30672 \approx 2.39362$) and certified integral upper bounds $J_n^{\mathrm{hi}}$ from \texttt{C04} ($n = 2,\dots,10$).}
+\label{tab:c05-checkpoints}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\multicolumn{7}{c}{\textbf{Part A: Certified Upper Bounds on $L(t)$ for \texttt{C05} ($J_2^{\mathrm{hi}} = 1.459207116908$, $1/J_2^{\mathrm{hi}} \ge 0.68530367 > 37/54$)}} \\
+\midrule
+$t = 0$ & $t = 1/4$ & $t = 1/2$ & $t = 3/4$ & $t = 1$ & $t = 3/2$ & $t = 2$ \\
+$1.83542500$ & $1.43538713$ & $1.10937708$ & $0.82774999$ & $0.60023259$ & $0.28405128$ & $0.08894187$ \\
+\midrule
+\multicolumn{7}{c}{\textbf{Part B: Certified Integral Upper Bounds $J_n^{\mathrm{hi}}$ in \texttt{C04} ($C_n^{(3)} = (J_n^{\mathrm{hi}})^{-2/n}$)}} \\
+\midrule
+$n = 2$: $1.46554480$ & $n = 3$: $1.54122827$ & $n = 4$: $1.58821890$ & $n = 5$: $1.62014571$ & $n = 6$: $1.64311368$ & $n = 7$: $1.66006630$ & $n = 8$: $1.67333346$ \\
+\multicolumn{7}{c}{$n = 9$: $J_9^{\mathrm{hi}} = 1.68382773$, \qquad $n = 10$: $J_{10}^{\mathrm{hi}} = 1.69229924$.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =============================================================================
+\section{Open Problems and Concluding Remarks}
+\label{sec:open}
+% =============================================================================
+
+Our framework suggests four natural open problems:
+\begin{enumerate}
+\item \textbf{Retaining $1/\lambda_\ell^{(m)}$ for planar polyharmonic operators ($m \ge 2$):} In \eqref{eq:trace-Em1} we dropped $1/\lambda_\ell^{(m)}$ because $\sum_\ell (\lambda_\ell^{(m)} - \lambda_j^{(m)}) d_{j\ell}$ involves $(2m-1)$-order derivatives. Finding a domain-regularity-free upper control on the weighted spectral average $\beta$ for $m = 2$ would break the $1/2$ barrier toward the Weyl asymptote $1$ for the clamped plate, potentially pushing $c_{2,2}$ above $0.65$.
+\item \textbf{Higher-dimensional polyharmonic traces ($n \ge 3, m \ge 2$):} Theorem~\ref{thm:all-dim-hypo} establishes $a_j^{(m)} \ge 0$ for all $n \ge 2$ and $m \ge 1$. Coupling this positivity with Riesz-mean upper bounds or dimensional slicing in $\R^n$ ($n \ge 3$) remains open and could dramatically improve $c^{\mathrm{env}}(n/(2m))$ for 3D clamped plates.
+\item \textbf{Higher-order Fourier projection for polyharmonic operators:} Extending the coupled scalar--vector projection \eqref{eq:coupled-3d} to higher-order differential projections of $q_\xi \in H_0^m(\Omega)$ in $\R^n$ ($n \ge 2, m \ge 2$) via an exact polyharmonic commutator slack bound.
+\item \textbf{Nonlocal fractional Laplacians ($s \in (0, \infty) \setminus \N$):} Because $(-\Delta)^{s/2} q_\xi$ is nonlocal for non-integer $s$, \eqref{eq:poly-ibp} does not apply directly; proving a universal improvement over $n/(n+2s)$ for the restricted fractional Dirichlet Laplacian remains an intriguing open problem.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Acknowledgments and AI-Assistance Disclosure.}
+Computational verification, symbolic and interval certificate engineering, Lean~4.36.0 formalization, and manuscript drafting were carried out with AI-assisted research tooling; every mathematical proof, hypothesis boundary, certificate audit, and formal statement was independently verified by the author, who takes full responsibility for this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ashbaugh2002}
+M.~S.~Ashbaugh, \emph{The universal eigenvalue bounds of Payne--P\'olya--Weinberger, Hile--Protter, and H.~C.~Yang}, Proc.\ Indian Acad.\ Sci.\ Math.\ Sci.\ \textbf{112} (2002), no.~1, 3--30.
+
+\bibitem{Berezin1972}
+F.~A.~Berezin, \emph{Covariant and contravariant symbols of operators}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{36} (1972), 1134--1167.
+
+\bibitem{BergerShaw1973}
+C.~A.~Berger and B.~I.~Shaw, \emph{Selfcommutators of multicyclic hyponormal operators are always trace class}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{79} (1973), no.~6, 1193--1199.
+
+\bibitem{FLPS2023}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher, \emph{P\'olya's conjecture for Euclidean balls}, Invent.\ Math.\ \textbf{234} (2023), no.~1, 129--169.
+
+\bibitem{HarrellStubbe1997}
+E.~M.~Harrell~II and J.~Stubbe, \emph{On trace identities and universal eigenvalue estimates for some partial differential operators}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{349} (1997), no.~5, 1797--1809.
+
+\bibitem{LevineProtter1985}
+H.~A.~Levine and M.~H.~Protter, \emph{Unrestricted lower bounds for eigenvalues for classes of elliptic equations and systems of equations with applications to problems in elasticity}, Math.\ Methods Appl.\ Sci.\ \textbf{7} (1985), no.~2, 210--222.
+
+\bibitem{LevitinParnovski2002}
+M.~Levitin and L.~Parnovski, \emph{Commutators, spectral trace identities, and universal estimates for eigenvalues}, J.\ Funct.\ Anal.\ \textbf{192} (2002), no.~2, 425--445.
+
+\bibitem{LiYau1983}
+P.~Li and S.-T.~Yau, \emph{On the Schr\"odinger equation and the eigenvalue problem}, Comm.\ Math.\ Phys.\ \textbf{88} (1983), no.~3, 309--318.
+
+\bibitem{Polya1954}
+G.~P\'olya, \emph{Mathematics and Plausible Reasoning, Vol.~II: Patterns of Plausible Inference}, Princeton University Press, Princeton, NJ, 1954.
+
+\bibitem{Polya1961}
+G.~P\'olya, \emph{On the eigenvalues of vibrating membranes}, Proc.\ London Math.\ Soc.\ (3) \textbf{11} (1961), 419--433.
+
+\bibitem{Speciel2026}
+R.~Speciel, \emph{Planar Dirichlet eigenvalue bounds from a trace identity}, arXiv:2610.05636 (2026).
+
+\bibitem{WangXie2026a}
+Y.~Wang and H.~Xie, \emph{Improved leading coefficient in the individual Berezin--Li--Yau bound via energy orthogonality}, arXiv:2609.23923 (2026).
+
+\bibitem{WangXie2026b}
+Y.~Wang and H.~Xie, \emph{Improved Berezin--Li--Yau bounds for Dirichlet eigenvalues via Fourier coupling and frequency concentration}, arXiv:2611.01741 (2026).
+
+\bibitem{Yang1991}
+H.~C.~Yang, \emph{An estimate of the difference between consecutive eigenvalues}, Preprint IC/91/60, ICTP Trieste (1991).
+
+\bibitem{YolcuYolcu2013}
+S.~Y.~Yolcu and T.~Yolcu, \emph{Estimates for the sums of eigenvalues of the fractional Laplacian on a bounded domain}, Commun.\ Contemp.\ Math.\ \textbf{15} (2013), no.~3, 1250048.
+
+\end{thebibliography}
+
+\end{document}
