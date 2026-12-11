@@ -1,6 +1,6 @@
 # Polyanalytic Berger–Shaw Traces, All-Dimension Complex-Structure Hyponormality, and Improved Individual Berezin–Li–Yau Constants for Polyharmonic and Dirichlet Laplacians
 
-**AIRR Record:** [`ARR-2026-5Y865DQ926WDPC14`](https://airr.science/papers/ARR-2026-5Y865DQ926WDPC14/) (`v1`)  
+**AIRR Record:** [`ARR-2026-53N9ZC7X1E9MNS8T`](https://airr.science/papers/ARR-2026-53N9ZC7X1E9MNS8T/) (`v1`)  
 **Author:** Lluís Eriksson  
 **License:** MIT (code) / CC-BY-4.0 (manuscript) / CC0-1.0 (certificate data)
 
@@ -8,7 +8,7 @@
 
 Companion code, zero-float interval certificates, adversarial test suite, and standalone `Init`-only Lean 4.36.0 formalization for:
 
-> **Lluís Eriksson (2026).** *Polyanalytic Berger–Shaw Traces, All-Dimension Complex-Structure Hyponormality, and Improved Individual Berezin–Li–Yau Constants for Polyharmonic and Dirichlet Laplacians.* `ARR-2026-5Y865DQ926WDPC14`.
+> **Lluís Eriksson (2026).** *Polyanalytic Berger–Shaw Traces, All-Dimension Complex-Structure Hyponormality, and Improved Individual Berezin–Li–Yau Constants for Polyharmonic and Dirichlet Laplacians.* `ARR-2026-53N9ZC7X1E9MNS8T`.
 
 ### Main Certified Results
 
@@ -36,7 +36,7 @@ lean -DwarningAsError=true PolyharmonicBerezinLiYau.lean
 
 | File | Description |
 |---|---|
-| `paper.tex` / `paper.pdf` | Canonical LaTeX source and compiled PDF (`ARR-2026-5Y865DQ926WDPC14`) |
+| `paper.tex` / `paper.pdf` | Canonical LaTeX source and compiled PDF (`ARR-2026-53N9ZC7X1E9MNS8T`) |
 | `fig_polyharmonic_bly.png` | 4-panel publication summary figure |
 | `verify_zero_float.py` | AST-audited zero-float `mpmath.iv` + `Fraction` certifier (`C01`–`C05`) |
 | `certificate_manifest.json` | Certified manifest (`SHA-256: de7585c81226651371fda6236f7db11998ca0b12ccfea2525c43a590f05d45e5`) |
